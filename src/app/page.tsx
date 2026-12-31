@@ -3,32 +3,34 @@ import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
+import { Marquee } from "@/components/Marquee";
 import { RevealObserver } from "@/components/RevealObserver";
-import { Sidebar } from "@/components/Sidebar";
+import { SectionRail } from "@/components/SectionRail";
 import { Skills } from "@/components/Skills";
+import { TopBar } from "@/components/TopBar";
+import { WhatIDo } from "@/components/WhatIDo";
 import { Work } from "@/components/Work";
+import { ui } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-black focus:px-4 focus:py-2"
-      >
-        Skip to content
+      <a href="#main" className="skip-link">
+        {ui.skip}
       </a>
-      <Sidebar />
-      <main className="md:ml-[var(--sidebar-w)]">
+      <TopBar />
+      <SectionRail />
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <Marquee />
         <About />
-        <Skills />
+        <WhatIDo />
         <Work />
         <Experience />
+        <Skills />
         <Contact />
       </main>
-      <div className="md:ml-[var(--sidebar-w)]">
-        <Footer />
-      </div>
+      <Footer />
       <RevealObserver />
     </>
   );

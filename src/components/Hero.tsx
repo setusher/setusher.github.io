@@ -1,57 +1,72 @@
-import { CodeTag } from "./CodeTag";
-import { Duo } from "./Duo";
-import { RibbonCanvas } from "./RibbonCanvas";
+import { Fragment } from "react";
+import type { CSSProperties } from "react";
+import { hero, site } from "@/lib/content";
+import { Clock } from "./Clock";
+import { PipelineCanvas } from "./PipelineCanvas";
 
-const pad = "pl-[clamp(24px,4vw,64px)]";
+const nameWords = site.name.split(" ");
 
 export function Hero() {
   return (
-    <section id="top" aria-label="Introduction" className="relative min-h-[100svh] overflow-hidden pb-[min(380px,60vw)] md:pb-0">
-      <RibbonCanvas />
-
-      <div className={`pointer-events-none absolute top-[76px] md:top-6 ${pad} flex flex-col gap-1.5`}>
-        <CodeTag tag="</html>" className="-ml-3" />
-        <CodeTag tag="<body>" />
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden"
+    >
+      <div className="wrap relative z-10 pt-[calc(var(--topbar-h)+20px)]">
+        <div
+          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line pb-5"
+          data-reveal
+        >
+          <p className="flex items-center gap-2.5 text-[13px] text-paper">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+            {hero.status}
+          </p>
+          <p className="mono flex items-center gap-4 text-muted">
+            <span>{hero.location}</span>
+            <Clock />
+          </p>
+        </div>
       </div>
 
-      <div data-hero-content className={`relative z-10 ${pad} pr-6 pt-[max(25svh,120px)] md:pt-[25vh]`}>
-        <CodeTag tag="<h1>" className="mb-3 block -ml-3" />
-        <h1 className="text-[clamp(40px,6.2vw,96px)] font-extrabold leading-[0.95] tracking-[-0.03em] text-white">
-          <span className="hero-line block" style={{ "--i": 0 } as React.CSSProperties}>
-            Hi,
-          </span>
-          <span className="hero-line block" style={{ "--i": 1 } as React.CSSProperties}>
-            I&apos;m <Duo char="S" />
-            hradha.
-            <CodeTag tag="</h1>" className="ml-4 align-middle tracking-normal" />
-          </span>
+      <div className="relative min-h-[260px] w-full flex-1 lg:min-h-[34svh]">
+        <PipelineCanvas />
+      </div>
+
+      <div className="wrap relative z-10 pb-8">
+        <h1 id="hero-title" className="hero-name">
+          {nameWords.map((word, i) => (
+            <Fragment key={word}>
+              {i > 0 ? " " : null}
+              <span
+                className="block lg:inline-block"
+                data-mask
+                style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}
+              >
+                <span className="block" data-mask-line>
+                  {word}
+                </span>
+              </span>
+            </Fragment>
+          ))}
         </h1>
 
-        <CodeTag tag="< p >" className="mt-7 block -ml-3" />
-        <p
-          className="hero-line mt-3 text-[13px] uppercase tracking-[0.2em] text-muted-2 md:text-[14px]"
-          style={{ "--i": 2 } as React.CSSProperties}
+        <div
+          className="mt-8 flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-end md:justify-between md:gap-10"
+          data-reveal
+          style={{ "--reveal-delay": "140ms" } as CSSProperties}
         >
-          AI &amp; Agentic Systems / Software Developer
-        </p>
-
-        <div className="hero-line mt-[50px]" style={{ "--i": 3 } as React.CSSProperties}>
-          <a href="#contact" className="btn-outline">
-            Contact me!
-          </a>
+          <p className="max-w-[36rem] text-[17px] leading-relaxed text-muted">{hero.intro}</p>
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <a href="#work" className="btn btn-rasp">
+              {hero.primaryCta}
+            </a>
+            <a href="#contact" className="btn btn-outline">
+              {hero.secondaryCta}
+            </a>
+          </div>
         </div>
-        <CodeTag tag="< p / >" className="mt-5 block -ml-3" />
       </div>
-
-      <a
-        href="#about"
-        className="group absolute bottom-8 left-2 z-10 hidden flex-col items-center gap-2 p-1 text-[11px] tracking-[0.12em] text-muted transition-colors hover:text-white md:flex"
-      >
-        <span className="rotate-180 [writing-mode:vertical-rl]">scroll down</span>
-        <span aria-hidden="true" className="bob text-[13px] text-white/80 group-hover:text-mint">
-          ↓
-        </span>
-      </a>
     </section>
   );
 }

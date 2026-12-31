@@ -1,26 +1,28 @@
+import type { CSSProperties } from "react";
 import { skills } from "@/lib/content";
 import { Section } from "./Section";
 
 export function Skills() {
   return (
-    <Section id="skills" index="02" label="skills" title="My skills">
-      <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3 border border-line">
-        {skills.map((group, i) => (
+    <Section id="skills" labelledBy="skills-title">
+      <h2 id="skills-title" className="h2" data-mask>
+        <span data-mask-line>{skills.heading}</span>
+      </h2>
+
+      <div className="mt-12 border-b border-line lg:mt-20">
+        {skills.groups.map((group, i) => (
           <div
-            key={group.title}
+            key={group.name}
             data-reveal
-            style={{ "--reveal-delay": `${i * 70}ms` } as React.CSSProperties}
-            className={`bg-bg p-6 md:p-8 ${i === 0 ? "lg:col-span-2" : ""}`}
+            style={{ "--reveal-delay": `${i * 60}ms` } as CSSProperties}
+            className="grid gap-4 border-t border-line py-8 md:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)] md:gap-10 lg:py-10"
           >
-            <h3 className="mb-5 flex items-baseline gap-3 text-[15px] font-bold tracking-[-0.01em]">
-              <span className="font-mono text-[11px] font-normal italic text-pink">0{i + 1}</span>
-              {group.title}
-            </h3>
-            <ul className="flex flex-wrap gap-2">
+            <h3 className="eyebrow md:pt-1">{group.name}</h3>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="border border-line px-3 py-1.5 font-mono text-[12px] text-[#bdbdbd] transition-colors duration-200 hover:border-mint hover:text-white"
+                  className="display text-[clamp(1.3rem,2.2vw,2rem)] leading-[1.15] tracking-[-0.03em] text-paper"
                 >
                   {item}
                 </li>

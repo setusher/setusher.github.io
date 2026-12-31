@@ -1,59 +1,94 @@
-import { projects, site } from "@/lib/content";
+import type { CSSProperties } from "react";
+import { site, work } from "@/lib/content";
 import { ArrowIcon, GitHubIcon } from "./icons";
+import { ProjectDiagram } from "./Diagrams";
 import { Section } from "./Section";
 
 export function Work() {
   return (
-    <Section id="work" index="03" label="work" title="Work">
-      <ul className="grid gap-6 md:grid-cols-2">
-        {projects.map((p, i) => (
-          <li
-            key={p.name}
+    <Section id="work" labelledBy="work-title">
+      <h2 id="work-title" className="h2" data-mask>
+        <span data-mask-line>{work.heading}</span>
+      </h2>
+
+      <div className="mt-12 lg:mt-20">
+        {work.projects.map((project, index) => (
+          <article
+            key={project.name}
             data-reveal
-            style={{ "--reveal-delay": `${(i % 2) * 90}ms` } as React.CSSProperties}
+            style={{ "--reveal-delay": `${index * 60}ms` } as CSSProperties}
+            className="grid gap-10 border-t border-line py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14 lg:py-16"
           >
-            <article className="flex h-full flex-col border border-line bg-panel p-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-pink md:p-8">
-              <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-[24px] font-extrabold tracking-[-0.02em]">{p.name}</h3>
-                <p className="font-mono text-[11px] italic tracking-[0.1em] text-muted">{p.period}</p>
-              </header>
-              <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11.5px] text-mint">
-                {p.tech.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-              <ul className="mt-5 space-y-3 text-[14px] leading-[1.7] text-[#b4b4b4]">
-                {p.bullets.map((b) => (
-                  <li key={b} className="relative pl-4 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-pink">
-                    {b}
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                <h3 className="display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.04em] text-paper">
+                  {project.name}
+                </h3>
+                <p className="mono text-muted">{project.period}</p>
+              </div>
+
+              <p className="mt-5 max-w-[40rem] text-[clamp(1.1rem,1.7vw,1.4rem)] leading-snug text-paper">
+                {project.summary}
+              </p>
+
+              <ul className="mt-8 max-w-[42rem] space-y-4">
+                {project.points.map((point) => (
+                  <li key={point} className="flex gap-3 text-[15px] leading-relaxed text-muted">
+                    <span className="mt-[0.65em] h-px w-3.5 shrink-0 bg-rasp" aria-hidden="true" />
+                    <span>{point}</span>
                   </li>
                 ))}
               </ul>
-              {(p.github || p.live) && (
-                <div className="mt-auto flex gap-6 pt-7 text-[12px] uppercase tracking-[0.15em]">
-                  {p.github && (
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted transition-colors hover:text-white">
-                      <GitHubIcon className="h-3.5 w-3.5" /> Code
-                      <span className="sr-only">for {p.name} on GitHub</span>
-                    </a>
-                  )}
-                  {p.live && (
-                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted transition-colors hover:text-white">
-                      <ArrowIcon /> Live
-                      <span className="sr-only">site for {p.name}</span>
-                    </a>
-                  )}
-                </div>
-              )}
-            </article>
-          </li>
+
+              <p className="mono mt-8 text-muted">{project.stack.join(" / ")}</p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-5 text-[14px]">
+                {project.github ? (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-2 text-paper underline decoration-line underline-offset-4 transition-colors hover:text-rasp hover:decoration-rasp"
+                  >
+                    <GitHubIcon className="h-4 w-4" />
+                    {work.githubLabel}
+                  </a>
+                ) : null}
+                {project.live ? (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-2 text-paper underline decoration-line underline-offset-4 transition-colors hover:text-rasp hover:decoration-rasp"
+                  >
+                    {work.liveLabel}
+                    <ArrowIcon className="h-3 w-3" />
+                  </a>
+                ) : null}
+                {project.privateNote ? (
+                  <span className="mono text-muted">{project.privateNote}</span>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="flex items-center lg:justify-end">
+              <ProjectDiagram kind={project.diagram} />
+            </div>
+          </article>
         ))}
-      </ul>
-      <p data-reveal className="mt-10">
-        <a href={site.github} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.15em] text-mint">
-          More on GitHub <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+      </div>
+
+      <div className="flex justify-end border-t border-line pt-8">
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="display inline-flex items-center gap-2 text-[clamp(1.25rem,2vw,1.75rem)] tracking-[-0.03em] text-paper transition-colors hover:text-rasp"
+        >
+          {work.moreGithub}
+          <ArrowIcon className="h-4 w-4" />
         </a>
-      </p>
+      </div>
     </Section>
   );
 }

@@ -1,39 +1,43 @@
-import { site } from "@/lib/content";
-import { ContactForm } from "./ContactForm";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { contact, site } from "@/lib/content";
+import { CopyEmail } from "./CopyEmail";
+import { ArrowIcon, GitHubIcon, LinkedInIcon } from "./icons";
 import { Section } from "./Section";
 
 export function Contact() {
-  const links = [
-    { href: `mailto:${site.email}`, label: site.email, Icon: MailIcon },
-    { href: site.github, label: "github.com/setusher", Icon: GitHubIcon },
-    ...(site.linkedin ? [{ href: site.linkedin, label: "LinkedIn", Icon: LinkedInIcon }] : []),
-  ];
   return (
-    <Section id="contact" index="05" label="contact" title="Let's build something.">
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
-        <div data-reveal>
-          <p className="max-w-[420px] text-[15px] leading-[1.8] text-[#b4b4b4]">
-            Have a project, an internship or an idea for an AI product? Send me a message.
-          </p>
-          <ul className="mt-8 space-y-4">
-            {links.map(({ href, label, Icon }) => (
-              <li key={href}>
-                <a
-                  href={href}
-                  {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex items-center gap-3 text-[14px] text-white transition-colors hover:text-mint"
-                >
-                  <Icon className="h-4 w-4 text-muted" />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div data-reveal>
-          <ContactForm />
-        </div>
+    <Section id="contact" labelledBy="contact-title">
+      <h2 id="contact-title" className="h2 h2-xl" data-mask>
+        <span data-mask-line>{contact.heading}</span>
+      </h2>
+
+      <p className="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-muted" data-reveal>
+        {contact.line}
+      </p>
+
+      <div className="mt-10 lg:mt-14" data-reveal>
+        <a href={`mailto:${site.email}`} className="email-link">
+          {site.email}
+        </a>
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal>
+        <CopyEmail email={site.email} label={contact.copyLabel} copiedLabel={contact.copiedLabel} />
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {contact.links.map((link) => (
+            <li key={link.label}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-2 text-[15px] text-paper transition-colors hover:text-rasp"
+              >
+                {link.label === "GitHub" ? <GitHubIcon /> : <LinkedInIcon />}
+                {link.label}
+                <ArrowIcon className="h-3 w-3 text-muted" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

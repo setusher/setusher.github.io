@@ -1,45 +1,52 @@
-import { about, site } from "@/lib/content";
-import { CountUp } from "./CountUp";
+import type { CSSProperties } from "react";
+import { about } from "@/lib/content";
 import { Section } from "./Section";
+import { WordLight } from "./WordLight";
+
+function figureCells(index: number) {
+  const parts = ["border-line py-7 lg:py-9"];
+  if (index % 2 === 1) parts.push("border-l pl-4 pr-4 sm:pl-6 sm:pr-6");
+  else parts.push("pr-4 sm:pr-6");
+  if (index >= 2) parts.push("border-t lg:border-t-0");
+  if (index > 0) parts.push("lg:border-l lg:pl-8 lg:pr-8");
+  return parts.join(" ");
+}
 
 export function About() {
   return (
-    <Section id="about" index="01" label="about" title="About me">
-        <div className="max-w-[640px] space-y-5 text-[15px] leading-[1.8] text-[#b4b4b4] md:text-[16px]">
-          {about.paragraphs.map((p, i) => (
-            <p key={i} data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}>
-              {p}
-            </p>
-          ))}
-          {site.resume && (
-            <div data-reveal className="pt-6">
-              <a href={site.resume} download className="btn-outline">
-                Download Resume
-              </a>
-            </div>
-          )}
-        </div>
+    <Section id="about" labelledBy="about-title">
+      <h2 id="about-title" className="h2" data-mask>
+        <span data-mask-line>{about.heading}</span>
+      </h2>
 
-      <dl className="mt-16 grid grid-cols-2 border-y border-line lg:grid-cols-4">
-        {about.stats.map((s, i) => (
+      <div className="mt-10 max-w-[62rem] lg:mt-14">
+        <WordLight text={about.statement} />
+      </div>
+
+      <div className="mt-16 grid grid-cols-2 border-y border-line lg:mt-24 lg:grid-cols-4">
+        {about.figures.map((figure, i) => (
           <div
-            key={s.label}
+            key={figure.label}
             data-reveal
-            style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
-            className={`flex flex-col-reverse gap-2 px-2 py-8 md:px-6 ${i % 2 ? "border-l border-line" : ""} ${
-              i === 2 ? "border-t border-line lg:border-t-0 lg:border-l" : ""
-            } ${i === 3 ? "border-t border-line lg:border-t-0" : ""}`}
+            style={{ "--reveal-delay": `${i * 70}ms` } as CSSProperties}
+            className={figureCells(i)}
           >
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-muted">{s.label}</dt>
-            <dd className="text-[clamp(32px,3.6vw,48px)] font-extrabold leading-none tracking-[-0.02em]">
-              <span className="sr-only">
-                {s.value.toLocaleString("en-US")}
-                {s.suffix}
-              </span>
-              <span aria-hidden="true" className={i % 2 ? "text-pink" : "text-mint"}>
-                <CountUp value={s.value} suffix={s.suffix} />
-              </span>
-            </dd>
+            <p className="display text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[0.95] tracking-[-0.04em] text-paper">
+              {figure.value}
+            </p>
+            <p className="mt-3 max-w-[17rem] text-[14px] leading-snug text-muted">{figure.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <dl
+        className="mt-10 flex flex-col gap-3 text-[14px] sm:flex-row sm:flex-wrap sm:gap-x-10"
+        data-reveal
+      >
+        {about.facts.map((fact) => (
+          <div key={fact.label} className="flex flex-wrap items-baseline gap-x-3">
+            <dt className="eyebrow">{fact.label}</dt>
+            <dd className="text-paper">{fact.value}</dd>
           </div>
         ))}
       </dl>

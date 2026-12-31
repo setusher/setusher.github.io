@@ -1,148 +1,314 @@
-// All site copy lives here. Content comes from Shradha's resume; do not add claims beyond it.
+// All site copy lives here. Facts only; do not add claims beyond the brief.
 
 export const site = {
   name: "Shradha Thakur",
-  shortName: "Shradha",
-  role: "Software Developer",
-  url: "https://setusher.github.io",
+  initials: "ST",
+  title: "Shradha Thakur | Release engineering and developer tools",
   description:
-    "Shradha Thakur: software developer building AI and agentic systems. Electrical Engineering at IIT Roorkee.",
+    "I build the pipelines, tools and docs that help teams ship software safely. Electrical Engineering student at IIT Roorkee.",
+  url: "https://setusher.github.io",
   email: "shradhath08@gmail.com",
   github: "https://github.com/setusher",
-  // TODO(shradha): add LinkedIn profile URL. Links using it stay hidden while this is empty.
-  linkedin: "",
-  // TODO(shradha): drop the resume PDF at public/resume.pdf and set this to "/resume.pdf".
-  resume: "",
+  linkedin: "https://www.linkedin.com/in/shradha-thakur-7b611a333/",
+  location: "Roorkee, India",
+};
+
+export const ui = {
+  skip: "Skip to content",
+  navLabel: "Primary",
+  railLabel: "Section progress",
+  marqueeLabel: "Tools and technologies",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  menuLabel: "Site menu",
 };
 
 export const nav = [
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
+  { id: "what", label: "What I do" },
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
 
+export const rail = [{ id: "top", label: "Top" }, ...nav] as const;
+
+export const hero = {
+  status: "Developer Relations & Product Intern at Lexsi Labs",
+  location: "Roorkee, India",
+  intro:
+    "I build the pipelines, tools and docs that help teams ship software safely. Electrical Engineering student at IIT Roorkee.",
+  primaryCta: "See my work",
+  secondaryCta: "Get in touch",
+};
+
+export const tools = [
+  "Python",
+  "TypeScript",
+  "JavaScript",
+  "C++",
+  "Bash",
+  "SQL",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Express",
+  "Nest.js",
+  "Django REST",
+  "Flask",
+  "Celery",
+  "Redis",
+  "PyTorch",
+  "Git",
+  "Linux",
+  "CI/CD",
+  "Firebase",
+  "Flutter",
+  "ML Kit",
+  "OpenCV",
+  "Zod",
+  "IndexedDB",
+  "LiveKit",
+  "Gemini API",
+];
+
 export const about = {
-  paragraphs: [
-    "I'm a third-year Electrical Engineering student at IIT Roorkee (B.Tech, 2024 to 2028). I build products and agentic AI systems, from voice agents and RAG pipelines to the web apps people use every day.",
-    "I'm a Project Associate at IMG, IIT Roorkee, where I work on campus enterprise apps, and I was an Executive Member of the ACM Student Chapter. I won silver medals at the 14th Inter-IIT Tech Meet (ISRO Geospatial problem statement) and at Hack-a-tone 2025, organized by IIT Delhi.",
+  heading: "About.",
+  statement:
+    "I’m a third-year Electrical Engineering student at IIT Roorkee who likes the part of software most people only notice when it breaks: releases, reliability, and the docs that get someone unstuck.",
+  figures: [
+    { value: "70%", label: "fewer post-deployment integration failures, Google" },
+    { value: "90%", label: "faster time to first API call, Lexsi Labs" },
+    { value: "3,000+", label: "concurrent users supported at peak, IMG" },
+    { value: "500+", label: "participants in ACM workshops" },
   ],
-  stats: [
-    { value: 5000, suffix: "+", label: "students served" },
-    { value: 3000, suffix: "+", label: "concurrent users scaled" },
-    { value: 500, suffix: "+", label: "participants engaged" },
-    { value: 2, suffix: "", label: "silver medals" },
+  facts: [
+    { label: "Degree", value: "B.Tech. in Electrical Engineering, 2024 to 2028" },
+    { label: "Availability", value: "Available Feb to Apr 2027" },
   ],
 };
 
-export const skills = [
-  {
-    title: "AI/LLM & Agentic Systems",
-    items: [
-      "Gemini API",
-      "LangChain",
-      "FAISS (RAG)",
-      "Hugging Face",
-      "LiveKit",
-      "Deepgram STT",
-      "Cartesia TTS",
-      "Tool integration",
-    ],
-  },
-  {
-    title: "Languages",
-    items: ["Python", "C++", "JavaScript", "TypeScript", "SQL", "HTML/CSS", "Dart"],
-  },
-  {
-    title: "Backend & APIs",
-    items: ["Flask", "Node.js", "Express", "Nest.js", "REST API design", "Firebase (Auth/Firestore)"],
-  },
-  {
-    title: "Frontend",
-    items: ["React", "Next.js", "Flutter"],
-  },
-  {
-    title: "Cloud & Tools",
-    items: ["Git", "GitHub", "CI/CD pipelines", "Automated testing", "Leaflet"],
-  },
-];
+export const what = {
+  heading: "What I do.",
+  items: [
+    {
+      title: "Release engineering",
+      text: "Continuous release pipelines with automated blocking signals and test suites, so a bad change stops before production.",
+      list: ["CI/CD pipelines", "Release test suites", "Blocking signals"],
+    },
+    {
+      title: "Triage and automation",
+      text: "Tools that read the logs first, so the person on call starts with a likely cause instead of a blank page.",
+      list: ["AI root-cause analysis", "Log triage", "Operational dashboards"],
+    },
+    {
+      title: "Developer experience",
+      text: "Docs, starter kits and code samples that get a developer to a first working call quickly.",
+      list: ["Setup guides", "API runbooks", "Open-source starter kits"],
+    },
+  ],
+};
+
+export type DiagramKind = "pipeline" | "spacing" | "pixels";
 
 export type Project = {
   name: string;
   period: string;
-  tech: string[];
-  bullets: string[];
+  summary: string;
+  points: string[];
+  stack: string[];
+  diagram: DiagramKind;
   github?: string;
   live?: string;
+  privateNote?: string;
 };
 
-export const projects: Project[] = [
-  {
-    name: "FeynLearn",
-    period: "Sept to Oct 2026",
-    tech: ["Next.js", "TypeScript", "Zod", "IndexedDB (Dexie)", "Tailwind CSS"],
-    bullets: [
-      "AI-driven learning platform applying the Feynman technique: 4 structured API endpoints with Zod validation and LLM fallbacks pinpoint knowledge gaps.",
-      "Interactive concept dependency graphs, adversarial error-detection modules and an SM-2 spaced repetition scheduler, with client-side IndexedDB storage for total privacy.",
-    ],
-    github: "https://github.com/setusher/FeynLearn",
-    live: "https://feyn-learn.vercel.app",
-  },
-  {
-    name: "SnapCove",
-    period: "Dec 2025 to Jan 2026",
-    tech: ["React", "Django REST", "Celery", "Redis", "PyTorch", "PostgreSQL"],
-    bullets: [
-      "Role-based campus event photo platform with async Celery/Redis pipelines for EXIF extraction, AI content tagging and auto-watermarking.",
-      "Multi-tier RBAC, multi-stage moderation (Upload, AI Processing, Approval) and real-time notifications.",
-    ],
-    github: "https://github.com/setusher/SnapCove",
-  },
-  {
-    name: "ShySnap",
-    period: "Jun to Jul 2025",
-    tech: ["Flutter", "Dart", "OpenCV", "Python", "Flask", "Firebase ML Kit"],
-    bullets: [
-      "Privacy-focused campus social app with real-time on-device face detection and auto-blurring.",
-      "Firebase Auth/Firestore plus a Flask backend for server-side image processing.",
-    ],
-    // TODO(shradha): the repo (setusher/Face-Blur-Snap-Sharing-App) is private, so no link is shown.
-  },
-];
+export const work: {
+  heading: string;
+  projects: Project[];
+  moreGithub: string;
+  githubLabel: string;
+  liveLabel: string;
+} = {
+  heading: "Things I’ve built.",
+  projects: [
+    {
+      name: "SnapCove",
+      period: "Dec 2025 to Jan 2026",
+      summary: "An automated media pipeline for event photos.",
+      points: [
+        "An async task queue (Celery, Redis) handles EXIF extraction, AI tagging and auto-watermarking, so nobody sorts by hand.",
+        "Role-based access control and a three-stage flow keep asset delivery reliable.",
+      ],
+      stack: ["React", "Django REST", "Celery", "Redis", "PyTorch"],
+      diagram: "pipeline",
+      github: "https://github.com/setusher/SnapCove",
+    },
+    {
+      name: "FeynLearn",
+      period: "Sept to Oct 2026",
+      summary: "Explain a topic to an AI learner and see which ideas are solid, shaky or missing.",
+      points: [
+        "Four schema-validated REST endpoints (Zod) with automated LLM fallback handling.",
+        "Local-first IndexedDB storage and SM-2 scheduling, with no external database.",
+      ],
+      stack: ["Next.js", "TypeScript", "Zod", "IndexedDB"],
+      diagram: "spacing",
+      github: "https://github.com/setusher/FeynLearn",
+      live: "https://feyn-learn.vercel.app",
+    },
+    {
+      name: "ShySnap",
+      period: "Jun to Jul 2025",
+      summary: "A privacy-first photo sharing app that blurs faces on the device.",
+      points: [
+        "Face detection moved from backend servers to on-device ML Kit, cutting server load, cloud costs and latency.",
+        "A Flask backend with Firebase Auth and Firestore handles secondary image processing and state.",
+      ],
+      stack: ["Flutter", "ML Kit", "OpenCV", "Flask"],
+      diagram: "pixels",
+      privateNote: "Private repository",
+    },
+  ],
+  moreGithub: "More on GitHub",
+  githubLabel: "GitHub",
+  liveLabel: "Live",
+};
 
-export const experience = [
-  {
-    org: "Lexsi Labs",
-    role: "Dev Rel Intern",
-    place: "Remote",
-    period: "Oct 2026 to Present",
-    bullets: [
-      "Open-source starter kits, SDK code samples and interactive AI demos for developer onboarding.",
-      "Technical API docs and guides for LLM workflows.",
-      "Triaged community issues and funneled DX feedback to core engineering.",
-    ],
-  },
-  {
-    org: "Google",
-    role: "Associate Software Developer Intern",
-    place: "Bengaluru",
-    period: "May to Jul 2026",
-    bullets: [
-      "AI root-cause analysis tool for production incidents.",
-      "Continuous release pipeline for high-traffic core services.",
-      "Backend reliability via automated blocking signals and test suites, cutting integration failures.",
-    ],
-  },
-  {
-    org: "GydeXP",
-    role: "Technical Support Intern",
-    place: "Remote",
-    period: "Aug to Dec 2025",
-    bullets: [
-      "Agentic voice and WhatsApp booking agents (Python, LiveKit, Gemini APIs).",
-      "Low-latency multilingual telephony pipelines with Deepgram STT and Cartesia TTS.",
-      "Next.js + Nest.js operational dashboards.",
-    ],
-  },
-];
+export type Role = {
+  org: string;
+  role: string;
+  place: string;
+  period: string;
+  points: string[];
+};
+
+export const experience = {
+  heading: "Where I’ve worked.",
+  jobs: [
+    {
+      org: "Lexsi Labs",
+      role: "Developer Relations & Product Intern",
+      place: "Remote",
+      period: "Oct 2026 to Present",
+      points: [
+        "Wrote technical documentation, setup guides and API runbooks that standardized complex workflows for external teams.",
+        "Built open-source starter kits and validation code samples, reducing time to first API call by 90%.",
+        "Triaged issues and logs from external users, reproduced bugs and worked with engineering to prioritize reliability fixes.",
+      ],
+    },
+    {
+      org: "Google",
+      role: "Associate Software Developer Intern",
+      place: "Bengaluru, India",
+      period: "May to July 2026",
+      points: [
+        "Built a continuous release pipeline for high-traffic core services.",
+        "Engineered automated blocking signals and release test suites in CI/CD, cutting post-deployment integration failures by 70%.",
+        "Launched an AI root-cause analysis tool that parses production logs and signals, reducing manual diagnosis for on-call engineers.",
+      ],
+    },
+    {
+      org: "GydeXP",
+      role: "Technical Support & Product Solutions Intern",
+      place: "Remote",
+      period: "Aug to Dec 2025",
+      points: [
+        "Built operational monitoring dashboards (Next.js, Nest.js) for internal ops teams.",
+        "Developed Python automation and backend services (LiveKit, Gemini API) for end-to-end scheduling.",
+        "Cut voice response latency by 90% by integrating Deepgram STT and Cartesia TTS.",
+      ],
+    },
+  ] satisfies Role[],
+  campusHeading: "On campus",
+  campus: [
+    {
+      org: "Information Management Group (IMG)",
+      role: "Project Associate",
+      place: "IIT Roorkee",
+      period: "Feb 2025 to Present",
+      points: [
+        "Backend scaling and database query optimization that kept services up for 3,000+ concurrent users during registration spikes.",
+        "Maintains enterprise services used by 5,000+ students and faculty.",
+      ],
+    },
+    {
+      org: "ACM Student Chapter",
+      role: "Executive Member",
+      place: "IIT Roorkee",
+      period: "Apr 2025 to Mar 2026",
+      points: [
+        "Mentored junior developers on Git workflows, open-source contribution and debugging, across workshops with 500+ participants.",
+      ],
+    },
+  ] satisfies Role[],
+  awardsHeading: "Awards",
+  awards: [
+    "Silver medal, 14th Inter-IIT Tech Meet (ISRO Geospatial Mid-Prep problem statement)",
+    "Silver medal, Hack-a-tone 2025 (organized by IIT Delhi)",
+  ],
+};
+
+export const skills = {
+  heading: "What I work with.",
+  groups: [
+    {
+      name: "DevOps & Infrastructure",
+      items: [
+        "Git",
+        "Linux command line",
+        "CI/CD pipelines",
+        "Automated testing",
+        "Release engineering",
+        "Celery",
+        "Redis",
+      ],
+    },
+    {
+      name: "Languages & Scripting",
+      items: ["Python", "Bash", "C++", "JavaScript", "TypeScript", "SQL"],
+    },
+    {
+      name: "Backend, Cloud & APIs",
+      items: [
+        "Node.js",
+        "Express",
+        "Nest.js",
+        "Django REST",
+        "Flask",
+        "REST APIs",
+        "Firebase",
+        "Gemini API",
+        "LiveKit",
+      ],
+    },
+    {
+      name: "Observability & Docs",
+      items: [
+        "Root-cause analysis",
+        "Log triage",
+        "Operational dashboards",
+        "Technical runbooks",
+        "Setup guides",
+      ],
+    },
+  ],
+};
+
+export const contact = {
+  heading: "Let’s ship something.",
+  line: "Have a role, a project or a question? Email is the quickest way to reach me.",
+  copyLabel: "Copy email",
+  copiedLabel: "Copied",
+  links: [
+    { label: "GitHub", href: site.github },
+    { label: "LinkedIn", href: site.linkedin },
+  ],
+};
+
+export const footer = {
+  wordmark: "SHRADHA",
+  copyright: "© 2026 Shradha Thakur",
+  backToTop: "Back to top",
+};

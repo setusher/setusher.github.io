@@ -3,6 +3,9 @@
 Personal portfolio site: Next.js (App Router) + TypeScript + Tailwind CSS v4, exported as a fully
 static site and hosted on GitHub Pages at **https://setusher.github.io**.
 
+Single page, dark editorial layout: fixed top bar with a pill nav and a mobile menu overlay, a
+right-edge section rail from 1280px up, and a canvas release pipeline in the hero.
+
 ## Run locally
 
 ```bash
@@ -30,35 +33,38 @@ Pages is set to build from **GitHub Actions**. Every push to `main` deploys: `.g
 
 ## Editing content
 
-All copy lives in [`src/lib/content.ts`](src/lib/content.ts): bio, stats, skills, projects,
-experience and links. Open TODOs:
-
-- `site.linkedin`: LinkedIn URL. LinkedIn links stay hidden while it is empty.
-- `site.resume`: put the PDF at `public/resume.pdf` and set this to `"/resume.pdf"`. The
-  "Download Resume" button in About appears once it is set.
-- ShySnap has no link because its repo is private.
-
-The contact form has no backend. Submitting opens the visitor's mail app with the message filled
-in, addressed to `site.email`.
+All copy lives in [`src/lib/content.ts`](src/lib/content.ts): site metadata, nav, hero, tools strip,
+about statement and figures, what I do, work, experience, skills, contact and footer. The copy uses
+only facts from Shradha's resume; update it there rather than in components.
 
 ## Structure
 
 ```
-src/app/            layout (fonts, metadata), page, globals.css (tokens and effects), icon.svg
-src/components/     Sidebar, Hero, Section frame, About, Skills, Work, Experience, Contact, Footer
-src/lib/content.ts  all site content
-src/lib/ribbon.ts   generative ribbon renderer (pure canvas code)
-src/lib/ribbon.worker.ts  runs the renderer off the main thread on an OffscreenCanvas
+src/app/               layout (fonts, metadata, JSON-LD), page, globals.css (tokens and motion), icon.svg
+src/components/        TopBar, SectionRail, Hero, PipelineCanvas, Clock, Marquee, About, WordLight,
+                       WhatIDo, Work, Diagrams, Experience, Skills, Contact, CopyEmail, Footer,
+                       RevealObserver, Section, icons
+src/lib/content.ts     all site content
+src/lib/useActiveSection.ts  shared scroll-position store for the nav and section rail
 ```
 
 ## Notes
 
-- **Hero art**: 240 thin threads follow a Catmull-Rom spine and twist around it like a silk
-  ribbon, with a small tail ending in a glint. It draws in a Web Worker when the browser supports
-  `OffscreenCanvas`, and on the main thread otherwise. It runs at about 30 fps, starts after the
-  page loads, pauses when the tab is hidden or the hero is off screen, and shows a single still
-  frame under `prefers-reduced-motion`.
-- **Decorative code tags** (`<h1>`, `</html>` …) are drawn with CSS `content: attr(data-tag)`
-  and `aria-hidden`, so they are not page text.
-- **Motion**: section reveals, the hero line reveal, the bobbing arrow and the tag flicker are
-  all turned off under `prefers-reduced-motion`.
+- **Design tokens**: `--ink` page, `--ink-2` raised, `--line` hairlines, `--paper` text, `--muted`
+  secondary text, `--rasp` accent, `--teal` reserved for live/passing status. Fonts are Bricolage
+  Grotesque (display), Geist (body) and Geist Mono (small data), loaded with `next/font/google`.
+- **Hero pipeline**: a canvas draws six thin lanes through `build`, `test`, `signal` and `release`
+  gates. Dots travel left to right; roughly one in five is blocked at `signal` (turns rasp, stops,
+  shows a tick, then drops and fades), and dots that pass `release` turn teal. It renders at
+  devicePixelRatio (capped at 2), pauses when the canvas is off screen or the tab is hidden, shows
+  one still frame under `prefers-reduced-motion`, and brightens a gate when the pointer is near it.
+- **Motion**: headings reveal with a line mask, sections fade up 16px once with a short stagger,
+  the tools marquee pauses on hover, and the About statement words light from muted to paper as it
+  scrolls. Everything is visible without JS (the `html.js` class gates the hidden states), and all
+  movement is disabled under `prefers-reduced-motion`.
+- **Mobile menu**: below 1024px the top bar shows a menu button that opens a full-screen overlay
+  with large links, a focus trap, Escape to close, scroll lock and `aria-expanded`.
+- **Contact**: no backend and no form. The email address is a `mailto:` link plus a "Copy email"
+  button with an `aria-live` status.
+- **Static export**: `next.config.ts` sets `output: "export"` and `trailingSlash: true`; the site
+  works at the domain root with no base path.

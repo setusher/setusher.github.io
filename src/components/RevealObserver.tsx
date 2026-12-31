@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 
-/** Adds `is-visible` to every [data-reveal] element as it scrolls into view (once). */
+/** Adds `is-visible` to every reveal target as it scrolls into view (once). */
 export function RevealObserver() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const els = document.querySelectorAll<HTMLElement>("[data-reveal], [data-mask]");
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
