@@ -1,61 +1,44 @@
 import type { CSSProperties } from "react";
 import { hero, site } from "@/lib/content";
+import { HeroActions } from "./HeroActions";
 import { Clock } from "./Clock";
-import { PipelineCanvas } from "./PipelineCanvas";
+import { GuitarCanvas } from "./GuitarCanvas";
+import { GuitarControls } from "./GuitarControls";
 import { SplitText } from "./SplitText";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden"
-    >
-      <div className="wrap relative z-10 pt-[calc(var(--topbar-h)+20px)]">
-        <div
-          className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line pb-5"
-          data-reveal
-        >
-          <p className="flex items-center gap-2.5 text-[13px] text-paper">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-            {hero.status}
-          </p>
-          <p className="mono flex items-center gap-4 text-muted">
-            <span>{hero.location}</span>
-            <Clock />
-          </p>
-        </div>
-      </div>
-
-      <div className="relative min-h-[260px] w-full flex-1 lg:min-h-[34svh]">
-        <PipelineCanvas />
-      </div>
-
-      <div className="wrap relative z-10 pb-8">
+    <section id="top" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      <div className="wrap relative z-10 pt-[calc(var(--topbar-h)+8px)]">
         <h1 id="hero-title" className="hero-name">
           <SplitText
             text={site.name}
             className="block"
             wordClassName="block lg:inline-block"
-            baseDelay={650}
-            stagger={25}
+            baseDelay={150}
+            stagger={28}
           />
         </h1>
+      </div>
 
+      <div className="relative my-[clamp(16px,2.4vh,28px)] min-h-[230px] w-full flex-1">
+        <GuitarCanvas />
+      </div>
+
+      <div className="wrap relative z-10 pb-7">
+        <GuitarControls />
         <div
-          className="mt-8 flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-end md:justify-between md:gap-10"
+          className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10"
           data-reveal
-          style={{ "--reveal-delay": "1050ms" } as CSSProperties}
+          style={{ "--reveal-delay": "450ms" } as CSSProperties}
         >
-          <p className="max-w-[36rem] text-[17px] leading-relaxed text-muted">{hero.intro}</p>
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <a href="#work" className="btn btn-rasp">
-              {hero.primaryCta}
-            </a>
-            <a href="#contact" className="btn btn-outline">
-              {hero.secondaryCta}
-            </a>
+          <div className="max-w-[38rem]">
+            <p className="text-[clamp(1.1rem,1.5vw,1.3rem)] leading-snug text-paper">{hero.intro}</p>
+            <p className="mt-3 text-[15px] text-muted">
+              {hero.status}. {hero.location}, <Clock />
+            </p>
           </div>
+          <HeroActions />
         </div>
       </div>
     </section>

@@ -3,8 +3,9 @@
 Personal portfolio site: Next.js (App Router) + TypeScript + Tailwind CSS v4, exported as a fully
 static site and hosted on GitHub Pages at **https://setusher.github.io**.
 
-Single page, dark editorial layout: fixed top bar with a pill nav and a mobile menu overlay, a
-right-edge section rail from 1280px up, and a canvas release pipeline in the hero.
+Single page with a guitar theme. The hero is a playable guitar: drag across the strings, pick a chord
+or play the tune. Every note is synthesised in the browser (`src/lib/guitar.ts`), so there are no audio
+files. A one-time screen asks about sound first; nothing plays unless the visitor says yes.
 
 ## Run locally
 
@@ -33,7 +34,7 @@ Pages is set to build from **GitHub Actions**. Every push to `main` deploys: `.g
 
 ## Editing content
 
-All copy lives in [`src/lib/content.ts`](src/lib/content.ts): site metadata, nav, hero, tools strip,
+All copy lives in [`src/lib/content.ts`](src/lib/content.ts): site metadata, nav, hero, sound screen,
 about statement and figures, what I do, work, experience, skills, contact and footer. The copy uses
 only facts from Shradha's resume; update it there rather than in components.
 
@@ -41,11 +42,12 @@ only facts from Shradha's resume; update it there rather than in components.
 
 ```
 src/app/               layout (fonts, metadata, JSON-LD), page, globals.css (tokens and motion), icon.svg
-src/components/        TopBar, SectionRail, ScrollProgress, Hero, PipelineCanvas, Clock, Marquee, About,
-                       WordLight, WhatIDo, Work, Diagrams, Experience, Skills, Contact, CopyEmail,
-                       Footer, SplitText, CountUp, RevealObserver, Section, icons
-src/lib/               content.ts (all copy), useActiveSection.ts, useInView.ts,
-                       usePrefersReducedMotion.ts
+src/app/sections.css   What I do, pedalboard, contact and footer styles
+src/components/        one file per section, plus Gate (sound screen), GuitarCanvas, GuitarControls,
+                       SoundToggle, PickCursor, BrowserTab, Logo, Shiny and shared motion helpers
+src/components/animate-ui/   animated Hugeicons copied from animate-ui.com
+src/components/react-bits/   ShinyText copied from reactbits.dev
+src/lib/               content.ts (all copy), guitar.ts (synth, chords, tune), small hooks
 ```
 
 Shared pieces used across sections: `SplitText` (word/letter split, rises letters on scroll and ripples
@@ -55,20 +57,15 @@ the email link on hover), `CountUp` (About figures), `RevealObserver` (section r
 ## Notes
 
 - **Design tokens**: `--ink` page, `--ink-2` raised, `--line` hairlines, `--paper` text, `--muted`
-  secondary text, `--rasp` accent, `--teal` reserved for live/passing status. Fonts are Bricolage
-  Grotesque (display), Geist (body) and Geist Mono (small data), loaded with `next/font/google`.
-- **Hero pipeline**: a canvas draws six thin lanes through `build`, `test`, `signal` and `release`
-  gates. Dots travel left to right; roughly one in five is blocked at `signal` (turns rasp, stops,
-  shows a tick, then drops and fades), and dots that pass `release` turn teal. It renders at
-  devicePixelRatio (capped at 2), pauses when the canvas is off screen or the tab is hidden, shows
-  one still frame under `prefers-reduced-motion`, and brightens a gate when the pointer is near it.
-- **Motion**: headings reveal with a line mask, sections fade up 16px once with a short stagger,
-  the tools marquee pauses on hover, and the About statement words light from muted to paper as it
-  scrolls. Everything is visible without JS (the `html.js` class gates the hidden states), and all
+  secondary text, `--rasp` accent. `.field-cream` and `.field-amber` flip them for a whole section.
+  Fonts are Shrikhand (display) and Hanken Grotesk (body), loaded with `next/font/google`.
+- **Sound screen**: shown once per tab session, and skipped for links to a section (`/#work`). The head
+  script in `layout.tsx` decides before first paint.
+- **Cursor**: the pick only replaces the pointer for a mouse, and not under `prefers-reduced-motion`.
+- **Motion**: everything is visible without JS (the `html.js` class gates the hidden states), and
   movement is disabled under `prefers-reduced-motion`.
 - **Mobile menu**: below 1024px the top bar shows a menu button that opens a full-screen overlay
   with large links, a focus trap, Escape to close, scroll lock and `aria-expanded`.
-- **Contact**: no backend and no form. The email address is a `mailto:` link plus a "Copy email"
-  button with an `aria-live` status.
+- **Contact**: no backend. The form opens the visitor's email app with the message filled in.
 - **Static export**: `next.config.ts` sets `output: "export"` and `trailingSlash: true`; the site
   works at the domain root with no base path.

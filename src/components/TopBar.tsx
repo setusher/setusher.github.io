@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { nav, site, ui } from "@/lib/content";
 import { useActiveSection } from "@/lib/useActiveSection";
+import { Logo } from "./Logo";
+import { SoundToggle } from "./SoundToggle";
 
 export function TopBar() {
   const active = useActiveSection();
@@ -54,18 +56,13 @@ export function TopBar() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50">
-        <div className="topbar-fade pointer-events-none absolute inset-x-0 top-0 h-[120px]" aria-hidden="true" />
         <div className="wrap relative flex h-[var(--topbar-h)] items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-3 text-paper">
-            <span
-              className="display flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink text-[13px] tracking-[-0.02em] text-rasp"
-              aria-hidden="true"
-            >
-              {site.initials}
-            </span>
-            <span className="text-[15px] font-medium tracking-[-0.01em]">{site.name}</span>
+          <a href="#top" className="nav-pill flex items-center gap-2.5 py-1 pl-1.5 pr-4 text-paper">
+            <Logo />
+            <span className="whitespace-nowrap text-[15px] font-medium">{site.name}</span>
           </a>
 
+          <div className="flex items-center gap-2">
           <nav aria-label={ui.navLabel} className="nav-pill hidden items-center p-1 lg:flex">
             {nav.map((item) => (
               <a
@@ -84,6 +81,7 @@ export function TopBar() {
             ))}
           </nav>
 
+          <SoundToggle />
           <button
             type="button"
             aria-expanded={open}
@@ -97,6 +95,7 @@ export function TopBar() {
               <span className={`menu-line ${open ? "is-open" : ""}`} />
             </span>
           </button>
+          </div>
         </div>
       </header>
 
@@ -111,13 +110,8 @@ export function TopBar() {
         >
           <div className="wrap flex h-[var(--topbar-h)] shrink-0 items-center justify-between">
             <span className="flex items-center gap-3 text-paper">
-              <span
-                className="display flex h-9 w-9 items-center justify-center rounded-full border border-line bg-ink text-[13px] tracking-[-0.02em] text-rasp"
-                aria-hidden="true"
-              >
-                {site.initials}
-              </span>
-              <span className="text-[15px] font-medium tracking-[-0.01em]">{site.name}</span>
+              <Logo />
+              <span className="whitespace-nowrap text-[15px] font-medium">{site.name}</span>
             </span>
             <button
               type="button"
@@ -136,7 +130,7 @@ export function TopBar() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setOpen(false)}
-                className="display border-b border-line py-4 text-[clamp(2rem,8vw,3.25rem)] leading-none tracking-[-0.04em] text-paper transition-colors hover:text-rasp"
+                className="display border-b border-line py-4 text-[clamp(2rem,8vw,3.25rem)] leading-tight text-paper transition-colors hover:text-rasp"
               >
                 {item.label}
               </a>

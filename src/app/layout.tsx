@@ -1,23 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Hanken_Grotesk, Shrikhand } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
+import "./sections.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const shrikhand = Shrikhand({
+  variable: "--font-shrikhand",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
   display: "swap",
 });
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+
+// `js` lets motion styles hide content they can reveal again. `entered` skips the sound question for
+// anyone who already answered it this visit or followed a link to a section. If the app never
+// starts, the timeout lets people in anyway.
+const headScript = `(function(){var c=document.documentElement.classList;c.add('js');var e=location.hash.length>1;try{e=e||sessionStorage.getItem('entered')}catch(_){}if(e)c.add('entered');else window.gateFallback=setTimeout(function(){c.add('entered')},8000)})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0b0e",
+  themeColor: "#17100d",
 };
 
 const personJsonLd = {
@@ -58,12 +60,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${shrikhand.variable} ${hanken.variable}`}
       suppressHydrationWarning
     >
       <head>
         {/* Flags that JS runs so motion styles only hide content when they can reveal it again. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}

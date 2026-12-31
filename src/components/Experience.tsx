@@ -6,6 +6,7 @@ import { experience, type Award, type Role } from "@/lib/content";
 import { useInView } from "@/lib/useInView";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { Section } from "./Section";
+import { Shiny } from "./Shiny";
 
 const MEDAL_COLOR: Record<Award["medal"], string> = {
   silver: "#c9ccd3",
@@ -16,7 +17,7 @@ function Medal({ medal }: { medal: Award["medal"] }) {
   return (
     <span className="medal-perspective inline-block" aria-hidden="true">
       <svg viewBox="8 2 48 60" className="medal-coin h-24 w-[4.8rem]">
-        <path d="M22 4 L32 17 L42 4 L39 22 L25 22 Z" fill="rgba(255,77,125,0.75)" />
+        <path d="M22 4 L32 17 L42 4 L39 22 L25 22 Z" fill="#c23a26" />
         <circle cx="32" cy="38" r="22" fill={MEDAL_COLOR[medal]} />
         <circle cx="32" cy="38" r="22" fill="none" stroke="rgba(12,11,14,0.35)" strokeWidth="2" />
         <circle cx="32" cy="38" r="15" fill="none" stroke="rgba(12,11,14,0.22)" strokeWidth="1.5" />
@@ -43,7 +44,7 @@ function AwardCard({ award, index }: { award: Award; index: number }) {
       <p className="mt-5 text-[14px] font-medium" style={{ color: MEDAL_COLOR[award.medal] }}>
         {award.medal === "bronze" ? "Bronze medal" : "Silver medal"}
       </p>
-      <h4 className="display mt-2 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.05] tracking-[-0.03em] text-paper">
+      <h4 className="display mt-2 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-[1.05] text-paper">
         {award.event}
       </h4>
       <p className="mt-2 max-w-[22rem] text-[14px] leading-snug text-muted">{award.detail}</p>
@@ -93,8 +94,8 @@ function RoleRow({
         <h3
           className={
             compact
-              ? "display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.02] tracking-[-0.04em] text-paper"
-              : "display text-[clamp(2rem,4vw,3.4rem)] leading-[0.98] tracking-[-0.04em] text-paper"
+              ? "display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.08] text-paper"
+              : "display text-[clamp(2rem,4vw,3.4rem)] leading-[1.08] text-paper"
           }
         >
           {role.org}
@@ -159,7 +160,9 @@ export function Experience() {
   return (
     <Section id="experience" labelledBy="experience-title">
       <h2 id="experience-title" className="h2" data-mask>
-        <span data-mask-line>{experience.heading}</span>
+        <span data-mask-line>
+          <Shiny text={experience.heading} />
+        </span>
       </h2>
 
       <div
@@ -187,7 +190,7 @@ export function Experience() {
       </div>
 
       <div className="mt-[clamp(28px,3vw,44px)] border-y border-line bg-ink-2 px-5 py-[clamp(28px,3vw,44px)] sm:px-8 lg:px-10">
-        <h3 className="display text-[clamp(1.7rem,3vw,2.5rem)] leading-none tracking-[-0.04em] text-paper">
+        <h3 className="display text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.08] text-paper">
           {experience.campusHeading}
         </h3>
         <div className="mt-[clamp(18px,2vw,28px)] border-b border-line">
@@ -198,7 +201,7 @@ export function Experience() {
       </div>
 
       <div className="mt-[clamp(28px,3vw,44px)]">
-        <h3 className="display text-[clamp(1.7rem,3vw,2.5rem)] leading-none tracking-[-0.04em] text-paper">
+        <h3 className="display text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.08] text-paper">
           {experience.awardsHeading}
         </h3>
         <div className="mt-[clamp(18px,2vw,28px)] grid border-y border-line md:grid-cols-3">

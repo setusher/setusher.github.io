@@ -1,14 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0c0b0e;
-  --ink-2: #141217;
-  --line: rgba(255, 255, 255, 0.1);
-  --paper: #f4f0ee;
-  --muted: #a39da6;
-  --rasp: #ff4d7d;
-  --teal: #4fd8c4;
+  /* Ebony, cream binding, sunburst amber. */
+  --ink: #17100d;
+  --ink-2: #221814;
+  --line: rgba(245, 234, 214, 0.16);
+  --paper: #f5ead6;
+  --muted: #bcab98;
+  --rasp: #f2a93b;
+  --teal: #8fcfae;
   --topbar-h: 72px;
+}
+
+.field-cream {
+  --ink: #f5ead6;
+  --ink-2: #eadcc2;
+  --line: rgba(23, 16, 13, 0.2);
+  --paper: #17100d;
+  --muted: #5f4f43;
+  --rasp: #b8371d;
+}
+.field-amber {
+  --ink: #e8962e;
+  --ink-2: #dd8a20;
+  --line: rgba(23, 16, 13, 0.35);
+  --paper: #17100d;
+  --muted: #3f2a18;
+  --rasp: #17100d;
+}
+.field-cream,
+.field-amber {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: transparent;
 }
 
 @theme inline {
@@ -19,9 +43,9 @@
   --color-muted: var(--muted);
   --color-rasp: var(--rasp);
   --color-teal: var(--teal);
-  --font-display: var(--font-bricolage);
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-shrikhand);
+  --font-sans: var(--font-hanken);
+  --font-mono: var(--font-hanken);
 }
 
 html {
@@ -41,7 +65,7 @@ html {
 body {
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-hanken), system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   overflow-x: clip;
@@ -92,56 +116,44 @@ main[id] {
 }
 
 .display {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-family: var(--font-shrikhand), Georgia, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .h2 {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(2.25rem, 5.4vw, 4.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-family: var(--font-shrikhand), Georgia, sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 5.2vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: 0;
   text-wrap: balance;
 }
 
 .h2-xl {
-  font-size: clamp(3rem, 9vw, 8.5rem);
-  line-height: 0.98;
+  font-size: clamp(2.8rem, 8.4vw, 8rem);
+  line-height: 1.06;
 }
 
 .eyebrow {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: 15px;
   line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 
 .mono {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 12px;
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-size: 15px;
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
 
 /* ---------- Top bar ---------- */
 
-.topbar-fade {
-  background: linear-gradient(
-    to bottom,
-    var(--ink) 0%,
-    rgba(12, 11, 14, 0.92) 48%,
-    rgba(12, 11, 14, 0) 100%
-  );
-}
 
 .nav-pill {
-  background: rgba(12, 11, 14, 0.72);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--ink);
   border: 1px solid var(--line);
   border-radius: 999px;
 }
@@ -234,6 +246,205 @@ main[id] {
   background: rgba(255, 255, 255, 0.06);
 }
 
+.btn-solid {
+  background: var(--paper);
+  color: var(--ink);
+}
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  background: var(--ink-2);
+  color: var(--paper);
+}
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500;
+}
+.text-btn:hover {
+  color: var(--rasp);
+}
+
+/* ---------- Guitar controls ---------- */
+
+html:not(.js) .needs-js {
+  display: none;
+}
+.chord {
+  min-width: 46px;
+  height: 46px;
+  padding: 0 10px 4px;
+  border: 2px solid var(--paper);
+  border-radius: 14px 14px 23px 23px;
+  font-weight: 600;
+  transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.chord:hover {
+  transform: translateY(-3px) rotate(-4deg);
+}
+.chord:active {
+  transform: translateY(2px);
+}
+.chord[aria-pressed="true"] {
+  border-color: var(--rasp);
+  background: var(--rasp);
+  color: var(--ink);
+}
+.logo {
+  transition: transform 420ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+a:hover > .logo {
+  transform: rotate(-16deg);
+}
+
+/* ---------- Gate ---------- */
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(20px, 5vh, 56px);
+  background: var(--ink);
+  overflow: auto;
+}
+.js .gate {
+  display: flex;
+}
+.js:not(.entered) {
+  overflow: hidden;
+}
+.js.entered .gate {
+  visibility: hidden;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.gate-strings {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  min-height: 220px;
+}
+.gate-string {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.gate-string span {
+  width: clamp(48px, 9vw, 130px);
+  padding-left: clamp(20px, 4vw, 56px);
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  opacity: 0.55;
+}
+.gate-string svg {
+  flex: 1;
+  height: 40px;
+  overflow: visible;
+}
+.gate-string path {
+  fill: none;
+  stroke: var(--muted);
+  vector-effect: non-scaling-stroke;
+}
+.gate-string[data-tuned="true"] span {
+  color: var(--rasp);
+  opacity: 1;
+}
+.gate-string[data-tuned="true"] path {
+  stroke: var(--rasp);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gate {
+    transition: transform 760ms cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 760ms;
+  }
+  .js:not(.entered) #hero-title .rise-letter {
+    transform: translateY(115%) !important;
+  }
+}
+
+/* ---------- Cursor ---------- */
+
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pick-cursor .cursor-layer {
+  display: block;
+}
+.pick-cursor body,
+.pick-cursor body :not(input, textarea) {
+  cursor: none !important;
+}
+.cursor-pick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+/* The point of the pick is the hot spot, so it hangs below and to the right like a normal cursor. */
+.cursor-pick svg {
+  position: absolute;
+  bottom: -1px;
+  left: -13px;
+  width: 26px;
+  height: 26px;
+  transform-origin: 50% 100%;
+  rotate: 160deg;
+  transition: scale 200ms cubic-bezier(0.3, 1.6, 0.5, 1), opacity 120ms ease;
+}
+.cursor-pick path {
+  fill: #e4572e;
+  stroke: #fff4df;
+  stroke-width: 5;
+}
+.cursor-pick[data-over="link"] svg {
+  scale: 1.4;
+}
+.cursor-pick[data-over="text"] svg {
+  opacity: 0;
+}
+.cursor-tail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cursor-tail path {
+  fill: none;
+  stroke: #e4572e;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cursor-rings span {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border: 2px solid #e4572e;
+  border-radius: 50%;
+  animation: cursor-ring 480ms ease-out forwards;
+}
+@keyframes cursor-ring {
+  from {
+    transform: scale(0.15);
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
 /* ---------- Motion (all off unless motion is welcome) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -250,8 +461,8 @@ main[id] {
 
   .js [data-mask] {
     overflow: hidden;
-    padding-block: 0.06em;
-    margin-block: -0.06em;
+    padding: 0.1em 0.14em;
+    margin: -0.1em -0.14em;
   }
   .js [data-mask] > [data-mask-line] {
     display: block;
@@ -272,109 +483,31 @@ main[id] {
   }
 }
 
-/* ---------- Marquee ---------- */
-
-.marquee {
-  overflow: hidden;
-  width: 100%;
-}
-.marquee-inner {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.marquee-track {
-  display: flex;
-  flex: 0 0 auto;
-  min-width: 100vw;
-  align-items: center;
-}
-/* ---------- Section rail ---------- */
-
-.rail {
-  position: fixed;
-  top: 50%;
-  right: 0;
-  z-index: 40;
-  display: none;
-  flex-direction: column;
-  align-items: flex-end;
-  transform: translateY(-50%);
-}
-@media (min-width: 1280px) {
-  .rail {
-    display: flex;
-  }
-}
-.rail-item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  width: 44px;
-  height: 28px;
-  color: var(--paper);
-}
-.rail-tick {
-  display: block;
-  width: 14px;
-  height: 2px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
-  transition: width 240ms ease, background-color 240ms ease;
-}
-.rail-label {
-  position: absolute;
-  right: calc(100% + 4px);
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 5px 9px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--ink-2);
-  color: var(--paper);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 12px;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease;
-}
-.rail-item[aria-current="true"] .rail-tick {
-  width: 32px;
-  background: var(--rasp);
-}
-.rail-item:hover .rail-label,
-.rail-item:focus-visible .rail-label {
-  opacity: 1;
-}
-
 /* ---------- Hero ---------- */
 
 .hero-name {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(4rem, 21vw, 11rem);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  font-family: var(--font-shrikhand), Georgia, sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 19vw, 9rem);
+  line-height: 1;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 @media (min-width: 1024px) {
   .hero-name {
-    font-size: min(11.4vw, 10.3rem);
-    line-height: 0.86;
+    font-size: min(9.3vw, 19vh, 8.4rem);
+    line-height: 1;
   }
 }
 
 /* ---------- About statement ---------- */
 
 .statement {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-weight: 500;
+  font-family: var(--font-shrikhand), Georgia, sans-serif;
+  font-weight: 400;
   font-size: clamp(1.6rem, 3.2vw, 2.9rem);
   line-height: 1.16;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   text-wrap: pretty;
 }
 
@@ -383,11 +516,11 @@ main[id] {
 .email-link {
   display: inline-block;
   max-width: 100%;
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-weight: 600;
+  font-family: var(--font-shrikhand), Georgia, sans-serif;
+  font-weight: 400;
   font-size: clamp(1.25rem, 5vw, 5.5rem);
   line-height: 1.06;
-  letter-spacing: -0.035em;
+  letter-spacing: 0;
   overflow-wrap: anywhere;
   word-break: break-word;
   color: var(--paper);
@@ -513,8 +646,8 @@ main[id] {
 @media (prefers-reduced-motion: no-preference) {
   .js .rise-word {
     overflow: hidden;
-    padding-block: 0.06em;
-    margin-block: -0.06em;
+    padding: 0.12em 0.14em;
+    margin: -0.12em -0.14em;
   }
   .js .rise-word > .rise-letter {
     display: inline-block;
@@ -796,8 +929,6 @@ main[id] {
 @media (prefers-reduced-motion: reduce) {
   .nav-link::before,
   .menu-line,
-  .rail-tick,
-  .rail-label,
   .skip-link,
   .numeral-roll,
   .what-block,

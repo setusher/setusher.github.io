@@ -1,12 +1,13 @@
 import { About } from "@/components/About";
+import { BrowserTab } from "@/components/BrowserTab";
 import { Contact } from "@/components/Contact";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
+import { Gate } from "@/components/Gate";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
+import { PickCursor } from "@/components/PickCursor";
 import { RevealObserver } from "@/components/RevealObserver";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { SectionRail } from "@/components/SectionRail";
 import { Skills } from "@/components/Skills";
 import { TopBar } from "@/components/TopBar";
 import { WhatIDo } from "@/components/WhatIDo";
@@ -21,10 +22,8 @@ export default function Home() {
       </a>
       <ScrollProgress />
       <TopBar />
-      <SectionRail />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Marquee />
         <About />
         <WhatIDo />
         <Work />
@@ -33,6 +32,9 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <Gate />
+      <PickCursor />
+      <BrowserTab />
       <RevealObserver />
     </>
   );

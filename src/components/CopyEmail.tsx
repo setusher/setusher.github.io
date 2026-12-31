@@ -1,5 +1,8 @@
 "use client";
 
+import { AnimateIcon } from "@animate-ui/react/icons";
+import { CheckIcon } from "@/components/animate-ui/icons/hugeicons/check";
+import { Copy01Icon } from "@/components/animate-ui/icons/hugeicons/copy-01";
 import { useEffect, useRef, useState } from "react";
 
 type Props = {
@@ -32,9 +35,12 @@ export function CopyEmail({ email, label, copiedLabel }: Props) {
 
   return (
     <span aria-live="polite" className="inline-flex">
-      <button type="button" onClick={copy} className="btn btn-outline">
-        {copied ? copiedLabel : label}
-      </button>
+      <AnimateIcon asChild animateOnHover>
+        <button type="button" onClick={copy} className="btn btn-outline">
+          {copied ? copiedLabel : label}
+          {copied ? <CheckIcon size={18} animate /> : <Copy01Icon size={18} />}
+        </button>
+      </AnimateIcon>
     </span>
   );
 }

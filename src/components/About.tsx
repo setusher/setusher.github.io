@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { about } from "@/lib/content";
 import { CountUp } from "./CountUp";
 import { Section } from "./Section";
+import { Shiny } from "./Shiny";
 import { WordLight } from "./WordLight";
 
 function figureCells(index: number) {
@@ -17,7 +18,9 @@ export function About() {
   return (
     <Section id="about" labelledBy="about-title">
       <h2 id="about-title" className="h2" data-mask>
-        <span data-mask-line>{about.heading}</span>
+        <span data-mask-line>
+          <Shiny text={about.heading} />
+        </span>
       </h2>
 
       <div className="mt-[clamp(28px,3.5vw,48px)] max-w-[62rem]">
@@ -32,7 +35,7 @@ export function About() {
             style={{ "--reveal-delay": `${i * 70}ms` } as CSSProperties}
             className={figureCells(i)}
           >
-            <p className="display text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[0.95] tracking-[-0.04em] text-paper">
+            <p className="display text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.08] text-paper">
               <CountUp value={figure.value} />
             </p>
             <p className="mt-3 max-w-[17rem] text-[14px] leading-snug text-muted">{figure.label}</p>
@@ -46,7 +49,7 @@ export function About() {
       >
         {about.facts.map((fact) => (
           <div key={fact.label} className="flex flex-wrap items-baseline gap-x-3">
-            <dt className="eyebrow">{fact.label}</dt>
+            <dt className="text-muted">{fact.label}</dt>
             <dd className="text-paper">{fact.value}</dd>
           </div>
         ))}

@@ -28,7 +28,7 @@ function PipelineDiagram() {
       <g fill="none" stroke="rgba(244, 240, 238, 0.28)" strokeWidth="1">
         <line x1="160" y1="62" x2="200" y2="62" />
       </g>
-      <rect x="160" y="60.5" width="16" height="3" fill="#ff4d7d" />
+      <rect x="160" y="60.5" width="16" height="3" fill="#f2a93b" />
       <g fill="none" stroke="#4fd8c4" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
         <path className="snap-tick" d="M294 64l5 5 10-11" />
       </g>
@@ -42,11 +42,11 @@ function PipelineDiagram() {
         <line x1="102" y1="110" x2="128" y2="110" />
         <line x1="226" y1="110" x2="252" y2="110" />
       </g>
-      <g fill="none" stroke="#ff4d7d" strokeWidth="1.3">
+      <g fill="none" stroke="#f2a93b" strokeWidth="1.3">
         <path d="M124 105l6 5-6 5" />
         <path d="M248 105l6 5-6 5" />
       </g>
-      <g className="mono" fill="#f4f0ee" textAnchor="middle">
+      <g className="mono" fill="#f5ead6" textAnchor="middle">
         <text x="56" y="128">
           Upload
         </text>
@@ -59,14 +59,14 @@ function PipelineDiagram() {
       </g>
 
       <g className="snap-tile" aria-hidden="true">
-        <rect x="-8" y="-5" width="16" height="10" rx="1.5" fill="#f4f0ee" />
+        <rect x="-8" y="-5" width="16" height="10" rx="1.5" fill="#f5ead6" />
         <path d="M-5 1.5 L-2 -1.5 L1 1 L3.5 -0.5 L6 1.5 Z" fill="rgba(12, 11, 14, 0.4)" />
-        <rect className="snap-tag" x="5" y="-8" width="9" height="4" rx="1" fill="#ff4d7d" />
+        <rect className="snap-tag" x="5" y="-8" width="9" height="4" rx="1" fill="#f2a93b" />
         <path
           className="snap-mark"
           d="M-6 3 L6 -3"
           fill="none"
-          stroke="#ff4d7d"
+          stroke="#f2a93b"
           strokeWidth="1.3"
           strokeLinecap="round"
         />
@@ -119,12 +119,12 @@ function SpacingDiagram() {
           />
         ))}
       </g>
-      <g fill="#f4f0ee">
+      <g fill="#f5ead6">
         {SPACING_POINTS.slice(0, 4).map((point) => (
           <circle key={point.x} cx={point.x} cy={point.y} r="3.5" />
         ))}
       </g>
-      <circle cx="330" cy="130" r="3.5" fill="#ff4d7d" />
+      <circle cx="330" cy="130" r="3.5" fill="#f2a93b" />
       <g>
         {SPACING_POINTS.map((point, i) => (
           <circle
@@ -150,7 +150,7 @@ const PIXEL_FILLS = [
   "rgba(244, 240, 238, 0.35)",
   "rgba(163, 157, 166, 0.6)",
   "rgba(163, 157, 166, 0.5)",
-  "#ff4d7d",
+  "#f2a93b",
   "rgba(244, 240, 238, 0.3)",
   "rgba(244, 240, 238, 0.55)",
   "rgba(163, 157, 166, 0.45)",

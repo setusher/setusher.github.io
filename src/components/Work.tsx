@@ -3,12 +3,15 @@ import { site, work } from "@/lib/content";
 import { ArrowIcon, GitHubIcon } from "./icons";
 import { ProjectDiagram } from "./Diagrams";
 import { Section } from "./Section";
+import { Shiny } from "./Shiny";
 
 export function Work() {
   return (
     <Section id="work" labelledBy="work-title">
       <h2 id="work-title" className="h2" data-mask>
-        <span data-mask-line>{work.heading}</span>
+        <span data-mask-line>
+          <Shiny text={work.heading} />
+        </span>
       </h2>
 
       <div className="mt-[clamp(28px,3.5vw,48px)]">
@@ -25,7 +28,7 @@ export function Work() {
             />
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                <h3 className="project-name display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.04em] text-paper">
+                <h3 className="project-name display text-[clamp(2.6rem,6vw,5rem)] leading-[1.08] text-paper">
                   {project.live || project.github ? (
                     /* The link's ::after covers the whole row, so the row is clickable. */
                     <a
@@ -59,7 +62,7 @@ export function Work() {
                 ))}
               </ul>
 
-              <p className="mono mt-8 text-muted">{project.stack.join(" / ")}</p>
+              <p className="mono mt-8 text-muted">{project.stack.join(", ")}</p>
 
               <div className="mt-6 flex flex-wrap items-center gap-5 text-[14px]">
                 {project.github ? (
@@ -102,7 +105,7 @@ export function Work() {
           href={site.github}
           target="_blank"
           rel="noreferrer noopener"
-          className="display inline-flex items-center gap-2 text-[clamp(1.25rem,2vw,1.75rem)] tracking-[-0.03em] text-paper transition-colors hover:text-rasp"
+          className="display inline-flex items-center gap-2 text-[clamp(1.25rem,2vw,1.75rem)] text-paper transition-colors hover:text-rasp"
         >
           {work.moreGithub}
           <ArrowIcon className="h-4 w-4" />

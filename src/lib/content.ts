@@ -3,7 +3,8 @@
 export const site = {
   name: "Shradha Thakur",
   initials: "ST",
-  title: "Shradha Thakur | Release engineering and developer tools",
+  title: "Shradha Thakur | DevRel and release engineering",
+  awayTitle: "Still in tune. Come back?",
   description:
     "I build the pipelines, tools and docs that help teams ship software safely. Electrical Engineering student at IIT Roorkee.",
   url: "https://setusher.github.io",
@@ -16,8 +17,8 @@ export const site = {
 export const ui = {
   skip: "Skip to content",
   navLabel: "Primary",
-  railLabel: "Section progress",
-  marqueeLabel: "Tools and technologies",
+  soundOn: "Turn sound on",
+  soundOff: "Turn sound off",
   menuOpen: "Open menu",
   menuClose: "Close menu",
   menuLabel: "Site menu",
@@ -32,8 +33,6 @@ export const nav = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export const rail = [{ id: "top", label: "Top" }, ...nav] as const;
-
 export const hero = {
   status: "Developer Relations & Product Intern at Lexsi Labs",
   location: "Roorkee, India",
@@ -41,40 +40,23 @@ export const hero = {
     "I build the pipelines, tools and docs that help teams ship software safely. Electrical Engineering student at IIT Roorkee.",
   primaryCta: "See my work",
   secondaryCta: "Get in touch",
+  guitarLabel: "Playable guitar",
+  guitarHint: "Drag across the strings, or pick a chord.",
+  play: "Play a tune",
+  stop: "Stop the tune",
 };
 
-export const tools = [
-  "Python",
-  "TypeScript",
-  "JavaScript",
-  "C++",
-  "Bash",
-  "SQL",
-  "React",
-  "Next.js",
-  "Node.js",
-  "Express",
-  "Nest.js",
-  "Django REST",
-  "Flask",
-  "Celery",
-  "Redis",
-  "PyTorch",
-  "Git",
-  "Linux",
-  "CI/CD",
-  "Firebase",
-  "Flutter",
-  "ML Kit",
-  "OpenCV",
-  "Zod",
-  "IndexedDB",
-  "LiveKit",
-  "Gemini API",
-];
+export const gate = {
+  label: "Welcome",
+  tuning: "Tuning up",
+  ready: "In tune",
+  line: "This site is a guitar. You can play it.",
+  withSound: "Enter with sound",
+  without: "Enter without",
+};
 
 export const about = {
-  heading: "About.",
+  heading: "Hi, I’m Shradha",
   statement:
     "I’m a third-year Electrical Engineering student at IIT Roorkee who likes the part of software most people only notice when it breaks: releases, reliability, and the docs that get someone unstuck.",
   figures: [
@@ -90,7 +72,7 @@ export const about = {
 };
 
 export const what = {
-  heading: "What I do.",
+  heading: "What I do",
   items: [
     {
       title: "Release engineering",
@@ -131,7 +113,7 @@ export const work: {
   githubLabel: string;
   liveLabel: string;
 } = {
-  heading: "Things I’ve built.",
+  heading: "Things I’ve built",
   projects: [
     {
       name: "SnapCove",
@@ -190,7 +172,7 @@ export type Role = {
 };
 
 export const experience = {
-  heading: "Where I’ve worked.",
+  heading: "Where I’ve worked",
   jobs: [
     {
       org: "Lexsi Labs",
@@ -269,7 +251,8 @@ export const experience = {
 };
 
 export const skills = {
-  heading: "What I work with.",
+  heading: "My pedalboard",
+  line: "The tools I reach for. Stomp on one.",
   groups: [
     {
       name: "DevOps & Infrastructure",
@@ -315,8 +298,15 @@ export const skills = {
 };
 
 export const contact = {
-  heading: "Let’s ship something.",
+  heading: "Let’s ship something",
   line: "Have a role, a project or a question? Email is the quickest way to reach me.",
+  form: {
+    name: "Your name",
+    message: "Your message",
+    send: "Write the email",
+    hint: "Opens your email app with the message filled in.",
+    subject: "Hello from",
+  },
   copyLabel: "Copy email",
   copiedLabel: "Copied",
   links: [
@@ -328,5 +318,8 @@ export const contact = {
 export const footer = {
   copyright: "© 2026 Shradha Thakur",
   builtWith: "Built with Mason",
+  siteHeading: "On this page",
+  elsewhereHeading: "Elsewhere",
+  projectsHeading: "Projects",
   backToTop: "Back to top",
 };
