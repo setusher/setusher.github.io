@@ -88,7 +88,7 @@ main[id] {
 }
 
 .section-pad {
-  padding-block: clamp(96px, 13vw, 184px);
+  padding-block: clamp(52px, 6vw, 92px);
 }
 
 .display {
@@ -275,28 +275,19 @@ main[id] {
 /* ---------- Marquee ---------- */
 
 .marquee {
-  display: flex;
   overflow: hidden;
   width: 100%;
+}
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  will-change: transform;
 }
 .marquee-track {
   display: flex;
   flex: 0 0 auto;
-  min-width: 100%;
+  min-width: 100vw;
   align-items: center;
-  animation: marquee 70s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
 }
 /* ---------- Section rail ---------- */
 
@@ -433,27 +424,399 @@ main[id] {
   transform: none;
 }
 
-/* ---------- Wordmark ---------- */
+/* ---------- Split text ---------- */
 
-.footer-wordmark {
+.ripple-letter {
+  display: inline-block;
+}
+
+/* ---------- What I do ---------- */
+
+.numeral-mask {
+  overflow: hidden;
+  height: 0.8em;
+  font-size: clamp(7rem, 14vw, 13rem);
+  line-height: 0.8;
+}
+.numeral-roll {
+  transform: translateY(calc(var(--roll, 0) * -0.8em));
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.numeral-roll > p {
+  height: 0.8em;
+  line-height: 0.8;
+}
+.what-block {
+  transition: opacity 300ms ease;
+}
+
+/* ---------- Experience ---------- */
+
+.exp-node {
+  transition: background-color 260ms ease, border-color 260ms ease;
+}
+.exp-node.is-lit {
+  background: var(--rasp);
+  border-color: var(--rasp);
+}
+
+.medal-perspective {
+  perspective: 500px;
+}
+.medal-coin {
   display: block;
-  width: 100%;
-  height: auto;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Work rows ---------- */
+
+.project-fill {
+  transform: scaleX(0);
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.project-name > span:first-child {
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.project-arrow {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 240ms ease;
+}
+
+/* ---------- Skills ---------- */
+
+.skill-item {
+  color: var(--paper);
+  transition: color 160ms ease, opacity 200ms ease;
+}
+
+/* ---------- Diagrams (base = finished still frame) ---------- */
+
+.diagram .snap-tile {
+  transform: translate(304px, 100px);
+}
+.diagram .snap-tag,
+.diagram .snap-mark,
+.diagram .feyn-dot,
+.diagram .feyn-pulse,
+.diagram .shy-dots,
+.diagram .shy-scan {
+  opacity: 0;
+}
+.diagram .feyn-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------- Motion additions ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise-word {
+    overflow: hidden;
+    padding-block: 0.06em;
+    margin-block: -0.06em;
+  }
+  .js .rise-word > .rise-letter {
+    display: inline-block;
+    transform: translateY(115%);
+    transition: transform 640ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  .js .is-visible .rise-word > .rise-letter {
+    transform: none;
+  }
+
+  .js .skill-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 300ms ease, transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 160ms ease;
+    transition-delay: calc(var(--i, 0) * 24ms);
+  }
+  .js .is-visible .skill-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .award.is-visible .medal-coin {
+    animation: coin-turn-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .diagram.is-active .snap-tile {
+    animation: snap-tile 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .diagram.is-active .snap-tag {
+    animation: snap-tag 5.2s linear infinite;
+  }
+  .diagram.is-active .snap-mark {
+    animation: snap-mark 5.2s linear infinite;
+  }
+  .diagram.is-active .snap-tick {
+    stroke-dasharray: 22;
+    animation: snap-tick 5.2s linear infinite;
+  }
+  .diagram.is-active .feyn-dot {
+    opacity: 1;
+    animation: feyn-hop 5.6s linear infinite;
+  }
+  .diagram.is-active .feyn-pulse {
+    animation: feyn-pulse 1.8s ease-out infinite;
+    animation-delay: calc(var(--i, 0) * 450ms);
+  }
+  .diagram.is-active .feyn-arc {
+    stroke-dasharray: 1;
+    animation: feyn-arc 5.6s cubic-bezier(0.3, 0.6, 0.3, 1) infinite both;
+    animation-delay: calc(var(--i, 0) * 700ms);
+  }
+  .diagram.is-active .shy-dots {
+    animation: shy-dots 4.6s linear infinite;
+  }
+  .diagram.is-active .shy-pixels {
+    animation: shy-pixels 4.6s linear infinite;
+  }
+  .diagram.is-active .shy-scan {
+    animation: shy-scan 4.6s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .email-link:hover .ripple-letter,
+  .js .email-link:focus-visible .ripple-letter {
+    animation: email-ripple 520ms ease;
+    animation-delay: calc(var(--i, 0) * 22ms);
+  }
+  .project-row:hover .project-fill {
+    transform: scaleX(1);
+  }
+  .project-row:hover .project-name > span:first-child {
+    transform: translateX(12px);
+  }
+  .project-row:hover .project-arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .skill-row:hover .skill-item {
+    opacity: 0.45;
+    transition-delay: 0ms;
+  }
+  .skill-row:hover .skill-item:hover {
+    opacity: 1;
+    color: var(--rasp);
+    transition-delay: 0ms;
+  }
+  .award:hover .medal-coin {
+    animation: coin-turn-hover 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes email-ripple {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-0.14em);
+  }
+}
+@keyframes coin-turn-in {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes coin-turn-hover {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes snap-tile {
+  0% {
+    transform: translate(56px, 100px);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  12% {
+    transform: translate(56px, 100px);
+  }
+  38% {
+    transform: translate(180px, 100px);
+  }
+  55% {
+    transform: translate(180px, 100px);
+  }
+  82% {
+    transform: translate(304px, 100px);
+  }
+  94% {
+    transform: translate(304px, 100px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(304px, 100px);
+    opacity: 0;
+  }
+}
+@keyframes snap-tag {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  40%,
+  58% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes snap-mark {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  48%,
+  72% {
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes snap-tick {
+  0%,
+  78% {
+    stroke-dashoffset: 22;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes feyn-hop {
+  0%,
+  6% {
+    transform: translate(30px, 130px);
+  }
+  11% {
+    transform: translate(50px, 116px);
+  }
+  16%,
+  22% {
+    transform: translate(70px, 130px);
+  }
+  28% {
+    transform: translate(100px, 106px);
+  }
+  34%,
+  42% {
+    transform: translate(130px, 130px);
+  }
+  52% {
+    transform: translate(172.5px, 94px);
+  }
+  62%,
+  72% {
+    transform: translate(215px, 130px);
+  }
+  84% {
+    transform: translate(272.5px, 82px);
+  }
+  96%,
+  100% {
+    transform: translate(330px, 130px);
+  }
+}
+@keyframes feyn-pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes feyn-arc {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  14% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes shy-dots {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes shy-pixels {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  52%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes shy-scan {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(344px);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
   .nav-link::before,
   .menu-line,
   .rail-tick,
   .rail-label,
-  .skip-link {
+  .skip-link,
+  .numeral-roll,
+  .what-block,
+  .exp-node,
+  .project-fill,
+  .project-name > span:first-child,
+  .project-arrow,
+  .skill-item {
     transition: none;
   }
   .nav-link:hover::before,
   .nav-link:focus-visible::before {
     transform: none;
+  }
+}
+
+/* Inactive "What I do" blocks dim only where scrolling can bring them back. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .what-dim {
+    opacity: 0.45;
   }
 }

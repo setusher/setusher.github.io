@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import { about } from "@/lib/content";
+import { CountUp } from "./CountUp";
 import { Section } from "./Section";
 import { WordLight } from "./WordLight";
 
 function figureCells(index: number) {
-  const parts = ["border-line py-7 lg:py-9"];
+  const parts = ["border-line py-[clamp(24px,2.6vw,36px)]"];
   if (index % 2 === 1) parts.push("border-l pl-4 pr-4 sm:pl-6 sm:pr-6");
   else parts.push("pr-4 sm:pr-6");
   if (index >= 2) parts.push("border-t lg:border-t-0");
@@ -19,11 +20,11 @@ export function About() {
         <span data-mask-line>{about.heading}</span>
       </h2>
 
-      <div className="mt-10 max-w-[62rem] lg:mt-14">
+      <div className="mt-[clamp(28px,3.5vw,48px)] max-w-[62rem]">
         <WordLight text={about.statement} />
       </div>
 
-      <div className="mt-16 grid grid-cols-2 border-y border-line lg:mt-24 lg:grid-cols-4">
+      <div className="mt-[clamp(28px,3vw,44px)] grid grid-cols-2 border-y border-line lg:grid-cols-4">
         {about.figures.map((figure, i) => (
           <div
             key={figure.label}
@@ -32,7 +33,7 @@ export function About() {
             className={figureCells(i)}
           >
             <p className="display text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[0.95] tracking-[-0.04em] text-paper">
-              {figure.value}
+              <CountUp value={figure.value} />
             </p>
             <p className="mt-3 max-w-[17rem] text-[14px] leading-snug text-muted">{figure.label}</p>
           </div>
@@ -40,7 +41,7 @@ export function About() {
       </div>
 
       <dl
-        className="mt-10 flex flex-col gap-3 text-[14px] sm:flex-row sm:flex-wrap sm:gap-x-10"
+        className="mt-[clamp(24px,3vw,40px)] flex flex-col gap-3 text-[14px] sm:flex-row sm:flex-wrap sm:gap-x-10"
         data-reveal
       >
         {about.facts.map((fact) => (

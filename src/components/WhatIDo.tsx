@@ -44,15 +44,18 @@ export function WhatIDo() {
         <span data-mask-line>{what.heading}</span>
       </h2>
 
-      <div className="mt-12 grid gap-8 lg:mt-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+      <div className="mt-[clamp(28px,3.5vw,48px)] grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
         <div className="hidden lg:block">
           <div className="sticky top-32">
-            <p
-              className="display text-[clamp(7rem,14vw,13rem)] leading-[0.8] tracking-[-0.06em] text-rasp"
-              aria-hidden="true"
-            >
-              {active + 1}
-            </p>
+            <div className="numeral-mask" aria-hidden="true">
+              <div className="numeral-roll" style={{ "--roll": active } as CSSProperties}>
+                {what.items.map((item, i) => (
+                  <p key={item.title} className="display tracking-[-0.06em] text-rasp">
+                    {i + 1}
+                  </p>
+                ))}
+              </div>
+            </div>
             <ul className="mt-8 space-y-2">
               {what.items.map((item, i) => (
                 <li key={item.title} className="mono flex items-center gap-3 text-[13px]">
@@ -74,7 +77,9 @@ export function WhatIDo() {
               ref={(el) => {
                 blocksRef.current[i] = el;
               }}
-              className="border-t border-line py-8 lg:py-10"
+              className={`what-block border-t border-line py-[clamp(20px,2.4vw,32px)] ${
+                i === active ? "" : "what-dim"
+              }`}
             >
               <div
                 data-reveal

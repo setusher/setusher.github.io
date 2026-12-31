@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { RevealObserver } from "@/components/RevealObserver";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { SectionRail } from "@/components/SectionRail";
 import { Skills } from "@/components/Skills";
 import { TopBar } from "@/components/TopBar";
@@ -18,6 +19,7 @@ export default function Home() {
       <a href="#main" className="skip-link">
         {ui.skip}
       </a>
+      <ScrollProgress />
       <TopBar />
       <SectionRail />
       <main id="main" tabIndex={-1} className="outline-none">

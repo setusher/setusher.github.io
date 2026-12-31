@@ -1,10 +1,8 @@
-import { Fragment } from "react";
 import type { CSSProperties } from "react";
 import { hero, site } from "@/lib/content";
 import { Clock } from "./Clock";
 import { PipelineCanvas } from "./PipelineCanvas";
-
-const nameWords = site.name.split(" ");
+import { SplitText } from "./SplitText";
 
 export function Hero() {
   return (
@@ -35,26 +33,19 @@ export function Hero() {
 
       <div className="wrap relative z-10 pb-8">
         <h1 id="hero-title" className="hero-name">
-          {nameWords.map((word, i) => (
-            <Fragment key={word}>
-              {i > 0 ? " " : null}
-              <span
-                className="block lg:inline-block"
-                data-mask
-                style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}
-              >
-                <span className="block" data-mask-line>
-                  {word}
-                </span>
-              </span>
-            </Fragment>
-          ))}
+          <SplitText
+            text={site.name}
+            className="block"
+            wordClassName="block lg:inline-block"
+            baseDelay={650}
+            stagger={25}
+          />
         </h1>
 
         <div
           className="mt-8 flex flex-col gap-6 border-t border-line pt-6 md:flex-row md:items-end md:justify-between md:gap-10"
           data-reveal
-          style={{ "--reveal-delay": "140ms" } as CSSProperties}
+          style={{ "--reveal-delay": "1050ms" } as CSSProperties}
         >
           <p className="max-w-[36rem] text-[17px] leading-relaxed text-muted">{hero.intro}</p>
           <div className="flex shrink-0 flex-wrap items-center gap-3">

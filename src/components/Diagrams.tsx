@@ -1,6 +1,10 @@
-import type { DiagramKind } from "@/lib/content";
+"use client";
 
-const svgClass = "h-auto w-full max-w-[380px] lg:max-w-[480px]";
+import type { CSSProperties } from "react";
+import type { DiagramKind } from "@/lib/content";
+import { useInView } from "@/lib/useInView";
+
+const svgClass = "h-auto w-full";
 
 function PipelineDiagram() {
   return (
@@ -26,7 +30,7 @@ function PipelineDiagram() {
       </g>
       <rect x="160" y="60.5" width="16" height="3" fill="#ff4d7d" />
       <g fill="none" stroke="#4fd8c4" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M294 64l5 5 10-11" />
+        <path className="snap-tick" d="M294 64l5 5 10-11" />
       </g>
 
       <g fill="none" stroke="rgba(244, 240, 238, 0.28)" strokeWidth="1">
@@ -43,15 +47,29 @@ function PipelineDiagram() {
         <path d="M248 105l6 5-6 5" />
       </g>
       <g className="mono" fill="#f4f0ee" textAnchor="middle">
-        <text x="56" y="115">
+        <text x="56" y="128">
           Upload
         </text>
-        <text x="180" y="115">
+        <text x="180" y="128">
           Processing
         </text>
-        <text x="304" y="115">
+        <text x="304" y="128">
           Approval
         </text>
+      </g>
+
+      <g className="snap-tile" aria-hidden="true">
+        <rect x="-8" y="-5" width="16" height="10" rx="1.5" fill="#f4f0ee" />
+        <path d="M-5 1.5 L-2 -1.5 L1 1 L3.5 -0.5 L6 1.5 Z" fill="rgba(12, 11, 14, 0.4)" />
+        <rect className="snap-tag" x="5" y="-8" width="9" height="4" rx="1" fill="#ff4d7d" />
+        <path
+          className="snap-mark"
+          d="M-6 3 L6 -3"
+          fill="none"
+          stroke="#ff4d7d"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
       </g>
 
       <g fill="none" stroke="rgba(244, 240, 238, 0.2)" strokeWidth="1">
@@ -61,7 +79,22 @@ function PipelineDiagram() {
   );
 }
 
+const SPACING_POINTS = [
+  { x: 30, y: 130 },
+  { x: 70, y: 130 },
+  { x: 130, y: 130 },
+  { x: 215, y: 130 },
+  { x: 330, y: 130 },
+];
+
 function SpacingDiagram() {
+  const arcs = [
+    "M30 130 Q50 102 70 130",
+    "M70 130 Q100 82 130 130",
+    "M130 130 Q172.5 58 215 130",
+    "M215 130 Q272.5 34 330 130",
+  ];
+
   return (
     <svg
       viewBox="0 0 360 180"
@@ -71,25 +104,43 @@ function SpacingDiagram() {
     >
       <line x1="22" y1="130" x2="338" y2="130" stroke="rgba(244, 240, 238, 0.24)" strokeWidth="1" />
       <g fill="none" stroke="rgba(244, 240, 238, 0.22)" strokeWidth="1">
-        <line x1="30" y1="130" x2="30" y2="142" />
-        <line x1="70" y1="130" x2="70" y2="142" />
-        <line x1="130" y1="130" x2="130" y2="142" />
-        <line x1="215" y1="130" x2="215" y2="142" />
-        <line x1="330" y1="130" x2="330" y2="142" />
+        {SPACING_POINTS.map((point) => (
+          <line key={point.x} x1={point.x} y1="130" x2={point.x} y2="142" />
+        ))}
       </g>
       <g fill="none" stroke="rgba(244, 240, 238, 0.4)" strokeWidth="1">
-        <path d="M30 130 Q50 102 70 130" />
-        <path d="M70 130 Q100 82 130 130" />
-        <path d="M130 130 Q172.5 58 215 130" />
-        <path d="M215 130 Q272.5 34 330 130" />
+        {arcs.map((d, i) => (
+          <path
+            key={d}
+            className="feyn-arc"
+            d={d}
+            pathLength={1}
+            style={{ "--i": i } as CSSProperties}
+          />
+        ))}
       </g>
       <g fill="#f4f0ee">
-        <circle cx="30" cy="130" r="3.5" />
-        <circle cx="70" cy="130" r="3.5" />
-        <circle cx="130" cy="130" r="3.5" />
-        <circle cx="215" cy="130" r="3.5" />
+        {SPACING_POINTS.slice(0, 4).map((point) => (
+          <circle key={point.x} cx={point.x} cy={point.y} r="3.5" />
+        ))}
       </g>
       <circle cx="330" cy="130" r="3.5" fill="#ff4d7d" />
+      <g>
+        {SPACING_POINTS.map((point, i) => (
+          <circle
+            key={point.x}
+            className="feyn-pulse"
+            cx={point.x}
+            cy={point.y}
+            r="7"
+            fill="none"
+            stroke="rgba(244, 240, 238, 0.5)"
+            strokeWidth="1"
+            style={{ "--i": i } as CSSProperties}
+          />
+        ))}
+      </g>
+      <circle className="feyn-dot" cx="0" cy="0" r="3.5" fill="#4fd8c4" />
     </svg>
   );
 }
@@ -108,6 +159,7 @@ const PIXEL_FILLS = [
 
 function PixelsDiagram() {
   const circles: Array<{ x: number; y: number }> = [];
+  const faceCircles: Array<{ x: number; y: number }> = [];
   const pixels: Array<{ x: number; y: number; fill: string }> = [];
 
   for (let row = 0; row < 5; row++) {
@@ -117,6 +169,7 @@ function PixelsDiagram() {
       const px = col - 4;
       const py = row - 1;
       if (px >= 0 && px <= 2 && py >= 0 && py <= 2) {
+        faceCircles.push({ x, y });
         pixels.push({ x, y, fill: PIXEL_FILLS[py * 3 + px] });
       } else {
         circles.push({ x, y });
@@ -144,7 +197,12 @@ function PixelsDiagram() {
           <circle key={`${circle.x}-${circle.y}`} cx={circle.x} cy={circle.y} r="5" />
         ))}
       </g>
-      <g>
+      <g className="shy-dots" fill="rgba(244, 240, 238, 0.42)">
+        {faceCircles.map((circle) => (
+          <circle key={`${circle.x}-${circle.y}`} cx={circle.x} cy={circle.y} r="5" />
+        ))}
+      </g>
+      <g className="shy-pixels">
         {pixels.map((pixel) => (
           <rect
             key={`${pixel.x}-${pixel.y}`}
@@ -156,12 +214,39 @@ function PixelsDiagram() {
           />
         ))}
       </g>
+      <line
+        className="shy-scan"
+        x1="8"
+        y1="12"
+        x2="8"
+        y2="188"
+        stroke="#4fd8c4"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 export function ProjectDiagram({ kind }: { kind: DiagramKind }) {
-  if (kind === "pipeline") return <PipelineDiagram />;
-  if (kind === "spacing") return <SpacingDiagram />;
-  return <PixelsDiagram />;
+  const { ref, inView } = useInView<HTMLDivElement>({
+    once: false,
+    threshold: 0.15,
+    rootMargin: "0px",
+  });
+
+  return (
+    <div
+      ref={ref}
+      className={`diagram w-full max-w-[380px] lg:max-w-[480px] ${inView ? "is-active" : ""}`.trim()}
+    >
+      {kind === "pipeline" ? (
+        <PipelineDiagram />
+      ) : kind === "spacing" ? (
+        <SpacingDiagram />
+      ) : (
+        <PixelsDiagram />
+      )}
+    </div>
+  );
 }

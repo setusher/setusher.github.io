@@ -14,6 +14,10 @@ const LABEL_BASELINE = 20;
 const DOT_RADIUS = 3.2;
 const TRAIL_LENGTH = 0.05;
 const PREWARM_SECONDS = 16;
+const INTRO_TOTAL = 1.25;
+const BEND_MAX = 14;
+const BEND_RANGE = 110;
+const BEND_SIGMA = 0.12;
 
 type DotState = "run" | "blocked" | "fall";
 
@@ -27,6 +31,12 @@ type Dot = {
   vy: number;
   alpha: number;
   passes: boolean;
+};
+
+type Ring = {
+  lane: number;
+  x: number;
+  t: number;
 };
 
 function mulberry32(seed: number) {
@@ -62,10 +72,12 @@ export function PipelineCanvas() {
     let tabVisible = !document.hidden;
     let pointerX = -9999;
     let pointerY = -9999;
+    let pointerInCanvas = false;
     let lastTime = 0;
     let spawnAcc = 0;
     let primed = false;
     let cancelled = false;
+    let introElapsed = reduce.matches ? INTRO_TOTAL : 0;
 
     // Resolve the real Geist Mono family from a probe using the .mono class; canvas cannot read CSS vars.
     let monoFamily = 'ui-monospace, "SFMono-Regular", Menlo, monospace';
@@ -80,6 +92,10 @@ export function PipelineCanvas() {
 
     const rng = mulberry32(0x5eed1234);
     const dots: Dot[] = [];
+    const rings: Ring[] = [];
+    const gateFlash = new Array<number>(GATE_X.length).fill(0);
+    const bend = new Array<number>(LANES).fill(0);
+    const bendVel = new Array<number>(LANES).fill(0);
 
     const ease = (t: number) => {
       const c = clamp01(t);
@@ -87,7 +103,7 @@ export function PipelineCanvas() {
     };
 
     // Lanes start spread over the full height at the left edge and ease into a tight bundle at release.
-    const laneY = (lane: number, x: number) => {
+    const baseLaneY = (lane: number, x: number) => {
       const edge = LANES <= 1 ? 0 : lane / (LANES - 1);
       const padY = 12;
       const leftY = padY + (height - padY * 2) * edge;
@@ -95,6 +111,15 @@ export function PipelineCanvas() {
       const bundleSpread = Math.min(44, height * 0.14);
       const bundleY = centre - bundleSpread / 2 + bundleSpread * edge;
       return leftY + (bundleY - leftY) * ease(x / GATE_X[RELEASE_GATE]);
+    };
+
+    const laneY = (lane: number, x: number) => {
+      const base = baseLaneY(lane, x);
+      const off = bend[lane];
+      if (!off || !pointerInCanvas || width === 0) return base;
+      const pxNorm = pointerX / width;
+      const d = (x - pxNorm) / BEND_SIGMA;
+      return base + off * Math.exp(-d * d);
     };
 
     const rgbFor = (x: number, state: DotState): [number, number, number] => {
@@ -106,18 +131,24 @@ export function PipelineCanvas() {
     const drawBase = () => {
       ctx.clearRect(0, 0, width, height);
 
+      const intro = reduce.matches ? INTRO_TOTAL : introElapsed;
+      const laneProgress = clamp01(intro / 0.75);
+
       ctx.lineWidth = 1;
       ctx.strokeStyle = "rgba(244, 240, 238, 0.22)";
       const samples = 64;
-      for (let lane = 0; lane < LANES; lane++) {
-        ctx.beginPath();
-        for (let s = 0; s <= samples; s++) {
-          const x = s / samples;
-          const y = laneY(lane, x);
-          if (s === 0) ctx.moveTo(0, y);
-          else ctx.lineTo(x * width, y);
+      if (laneProgress > 0) {
+        const count = Math.max(1, Math.round(samples * laneProgress));
+        for (let lane = 0; lane < LANES; lane++) {
+          ctx.beginPath();
+          for (let s = 0; s <= count; s++) {
+            const x = (s / count) * laneProgress;
+            const y = laneY(lane, x);
+            if (s === 0) ctx.moveTo(0, y);
+            else ctx.lineTo(x * width, y);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
       }
 
       const gateBottom = height - GATE_BOTTOM_PAD;
@@ -127,18 +158,37 @@ export function PipelineCanvas() {
 
       for (let i = 0; i < GATE_X.length; i++) {
         const gx = GATE_X[i] * width;
+        const flash = gateFlash[i] ?? 0;
         const near =
-          Math.abs(pointerX - gx) < 42 && pointerY > GATE_TOP - 12 && pointerY < gateBottom + 12;
+          pointerInCanvas &&
+          Math.abs(pointerX - gx) < 42 &&
+          pointerY > GATE_TOP - 12 &&
+          pointerY < gateBottom + 12;
 
-        ctx.beginPath();
-        ctx.moveTo(gx, GATE_TOP);
-        ctx.lineTo(gx, gateBottom);
-        ctx.lineWidth = near ? 1.8 : 1;
-        ctx.strokeStyle = near ? "rgba(244, 240, 238, 0.9)" : "rgba(244, 240, 238, 0.4)";
-        ctx.stroke();
+        const gateProgress = clamp01((intro - (0.28 + i * 0.1)) / 0.45);
+        if (gateProgress > 0) {
+          ctx.beginPath();
+          ctx.moveTo(gx, GATE_TOP);
+          ctx.lineTo(gx, GATE_TOP + (gateBottom - GATE_TOP) * gateProgress);
+          if (flash > 0) {
+            ctx.lineWidth = 1 + flash * 1.6;
+            ctx.strokeStyle = `rgba(255, 77, 125, ${0.45 + 0.55 * flash})`;
+          } else if (near) {
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = "rgba(244, 240, 238, 0.9)";
+          } else {
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = "rgba(244, 240, 238, 0.4)";
+          }
+          ctx.stroke();
+        }
 
-        ctx.fillStyle = near ? "rgba(244, 240, 238, 1)" : "rgba(163, 157, 166, 0.95)";
-        ctx.fillText(GATE_LABELS[i], gx, LABEL_BASELINE);
+        const labelAlpha = clamp01((intro - (0.72 + i * 0.07)) / 0.3);
+        if (labelAlpha > 0) {
+          if (near || flash > 0.2) ctx.fillStyle = `rgba(244, 240, 238, ${labelAlpha})`;
+          else ctx.fillStyle = `rgba(163, 157, 166, ${0.95 * labelAlpha})`;
+          ctx.fillText(GATE_LABELS[i], gx, LABEL_BASELINE);
+        }
       }
     };
 
@@ -184,7 +234,22 @@ export function PipelineCanvas() {
     const draw = () => {
       if (width === 0 || height === 0) return;
       drawBase();
-      for (const d of dots) drawDot(d.lane, d.x, d.yOff, d.alpha, d.state);
+      // During the intro, changes only appear on lanes that have been drawn.
+      const drawnTo = reduce.matches ? 2 : introElapsed >= 0.75 ? 2 : introElapsed / 0.75;
+      for (const d of dots) {
+        if (d.x <= drawnTo) drawDot(d.lane, d.x, d.yOff, d.alpha, d.state);
+      }
+      for (const ring of rings) {
+        if (ring.x > drawnTo) continue;
+        const y = laneY(ring.lane, ring.x);
+        const life = clamp01(ring.t / 0.55);
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = `rgba(79, 216, 196, ${0.85 * (1 - life)})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(ring.x * width, y, 5 + life * 30, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     };
 
     const spawnDot = () => {
@@ -202,11 +267,16 @@ export function PipelineCanvas() {
       });
     };
 
-    const step = (dt: number, simHeight: number) => {
+    const step = (dt: number, simHeight: number, trackFx: boolean) => {
       spawnAcc += dt;
       if (spawnAcc >= SPAWN_EVERY) {
         spawnAcc %= SPAWN_EVERY;
         spawnDot();
+      }
+
+      for (let i = rings.length - 1; i >= 0; i--) {
+        rings[i].t += dt;
+        if (rings[i].t > 0.55) rings.splice(i, 1);
       }
 
       for (let i = dots.length - 1; i >= 0; i--) {
@@ -217,7 +287,15 @@ export function PipelineCanvas() {
             d.x = GATE_X[SIGNAL_GATE];
             d.state = "blocked";
             d.timer = 0;
+            if (trackFx) gateFlash[SIGNAL_GATE] = 1;
           } else {
+            if (
+              trackFx &&
+              d.x < GATE_X[RELEASE_GATE] &&
+              next >= GATE_X[RELEASE_GATE]
+            ) {
+              rings.push({ lane: d.lane, x: GATE_X[RELEASE_GATE], t: 0 });
+            }
             d.x = next;
           }
           if (d.x > 1.06) dots.splice(i, 1);
@@ -307,15 +385,46 @@ export function PipelineCanvas() {
 
     const prewarm = (simHeight: number) => {
       const steps = Math.round(PREWARM_SECONDS * 30);
-      for (let i = 0; i < steps; i++) step(1 / 30, simHeight);
+      for (let i = 0; i < steps; i++) step(1 / 30, simHeight, false);
       ensureCoverage();
+    };
+
+    const updateBend = (dt: number) => {
+      const active = pointerInCanvas && !reduce.matches && width > 0;
+      const sdt = Math.min(dt, 0.033);
+      for (let lane = 0; lane < LANES; lane++) {
+        let target = 0;
+        if (active) {
+          const dy = pointerY - baseLaneY(lane, pointerX / width);
+          const dist = Math.abs(dy);
+          if (dist < BEND_RANGE) {
+            const dir = dy >= 0 ? -1 : 1;
+            target = dir * BEND_MAX * (1 - dist / BEND_RANGE);
+          }
+        }
+        bendVel[lane] += ((target - bend[lane]) * 140 - bendVel[lane] * 18) * sdt;
+        let next = bend[lane] + bendVel[lane] * sdt;
+        if (next > BEND_MAX) {
+          next = BEND_MAX;
+          bendVel[lane] = 0;
+        } else if (next < -BEND_MAX) {
+          next = -BEND_MAX;
+          bendVel[lane] = 0;
+        }
+        bend[lane] = next;
+      }
     };
 
     const frame = (now: number) => {
       if (!running) return;
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
-      step(dt, height || 600);
+      if (introElapsed < INTRO_TOTAL) introElapsed = Math.min(INTRO_TOTAL, introElapsed + dt);
+      updateBend(dt);
+      for (let i = 0; i < gateFlash.length; i++) {
+        gateFlash[i] = Math.max(0, gateFlash[i] - dt * 2.2);
+      }
+      step(dt, height || 600, true);
       draw();
       raf = requestAnimationFrame(frame);
     };
@@ -336,6 +445,11 @@ export function PipelineCanvas() {
     const sync = () => {
       if (reduce.matches) {
         stop();
+        introElapsed = INTRO_TOTAL;
+        bend.fill(0);
+        bendVel.fill(0);
+        rings.length = 0;
+        gateFlash.fill(0);
         draw();
       } else if (inView && tabVisible) {
         start();
@@ -359,15 +473,60 @@ export function PipelineCanvas() {
         prewarm(height || 600);
       }
 
-      if (reduce.matches) draw();
-      else draw();
+      draw();
     };
 
     const onPointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       pointerX = event.clientX - rect.left;
       pointerY = event.clientY - rect.top;
+      pointerInCanvas = true;
       if (reduce.matches) draw();
+    };
+
+    const onPointerLeave = () => {
+      pointerX = -9999;
+      pointerY = -9999;
+      pointerInCanvas = false;
+      if (reduce.matches) draw();
+    };
+
+    const onPointerUp = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") {
+        pointerInCanvas = false;
+      }
+    };
+
+    const onClick = (event: MouseEvent) => {
+      if (reduce.matches || width === 0 || height === 0) return;
+      const rect = canvas.getBoundingClientRect();
+      const xNorm = clamp01((event.clientX - rect.left) / width);
+      const y = event.clientY - rect.top;
+
+      let bestLane = 0;
+      let bestDist = Infinity;
+      for (let lane = 0; lane < LANES; lane++) {
+        const dist = Math.abs(y - laneY(lane, xNorm));
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestLane = lane;
+        }
+      }
+
+      for (let j = 0; j < 3; j++) {
+        const x = Math.max(0.01, Math.min(0.99, xNorm - j * 0.016));
+        dots.push({
+          lane: bestLane,
+          x,
+          speed: 0.125 + j * 0.012,
+          state: "run",
+          timer: 0,
+          yOff: 0,
+          vy: 0,
+          alpha: 1,
+          passes: x >= GATE_X[SIGNAL_GATE] ? true : rng() > 0.25,
+        });
+      }
     };
 
     const onVisibility = () => {
@@ -387,7 +546,11 @@ export function PipelineCanvas() {
     );
     viewObserver.observe(canvas);
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+    canvas.addEventListener("pointerleave", onPointerLeave);
+    canvas.addEventListener("pointerup", onPointerUp, { passive: true });
+    canvas.addEventListener("pointercancel", onPointerUp, { passive: true });
+    canvas.addEventListener("click", onClick);
     document.addEventListener("visibilitychange", onVisibility);
     reduce.addEventListener("change", sync);
 
@@ -396,8 +559,7 @@ export function PipelineCanvas() {
 
     document.fonts.ready.then(() => {
       if (cancelled) return;
-      if (reduce.matches) draw();
-      else draw();
+      draw();
     });
 
     return () => {
@@ -405,7 +567,11 @@ export function PipelineCanvas() {
       stop();
       resizeObserver.disconnect();
       viewObserver.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
+      canvas.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("pointercancel", onPointerUp);
+      canvas.removeEventListener("click", onClick);
       document.removeEventListener("visibilitychange", onVisibility);
       reduce.removeEventListener("change", sync);
     };
@@ -413,7 +579,7 @@ export function PipelineCanvas() {
 
   return (
     <div className="absolute inset-0" aria-hidden="true">
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <canvas ref={canvasRef} className="block h-full w-full touch-pan-y" />
     </div>
   );
 }

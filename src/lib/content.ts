@@ -176,6 +176,12 @@ export const work: {
   liveLabel: "Live",
 };
 
+export type Award = {
+  medal: "silver" | "bronze";
+  event: string;
+  detail: string;
+};
+
 export type Role = {
   org: string;
   role: string;
@@ -245,9 +251,22 @@ export const experience = {
   ] satisfies Role[],
   awardsHeading: "Awards",
   awards: [
-    "Silver medal, 14th Inter-IIT Tech Meet (ISRO Geospatial Mid-Prep problem statement)",
-    "Silver medal, Hack-a-tone 2025 (organized by IIT Delhi)",
-  ],
+    {
+      medal: "bronze",
+      event: "15th Inter-IIT Tech Meet, 2026",
+      detail: "Embedded Systems, low-prep problem statement",
+    },
+    {
+      medal: "silver",
+      event: "14th Inter-IIT Tech Meet",
+      detail: "ISRO Geospatial Mid-Prep problem statement",
+    },
+    {
+      medal: "silver",
+      event: "Hack-a-tone 2025",
+      detail: "Organized by IIT Delhi",
+    },
+  ] satisfies Award[],
 };
 
 export const skills = {
@@ -308,7 +327,6 @@ export const contact = {
 };
 
 export const footer = {
-  wordmark: "SHRADHA",
   copyright: "© 2026 Shradha Thakur",
   backToTop: "Back to top",
 };

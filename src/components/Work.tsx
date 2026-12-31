@@ -11,18 +11,27 @@ export function Work() {
         <span data-mask-line>{work.heading}</span>
       </h2>
 
-      <div className="mt-12 lg:mt-20">
+      <div className="mt-[clamp(28px,3.5vw,48px)]">
         {work.projects.map((project, index) => (
           <article
             key={project.name}
             data-reveal
             style={{ "--reveal-delay": `${index * 60}ms` } as CSSProperties}
-            className="grid gap-10 border-t border-line py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14 lg:py-16"
+            className="project-row group relative grid gap-10 border-t border-line py-[clamp(28px,3vw,44px)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14"
           >
+            <span
+              className="project-fill pointer-events-none absolute left-0 top-[-1px] h-px w-full origin-left bg-rasp"
+              aria-hidden="true"
+            />
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                <h3 className="display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.04em] text-paper">
-                  {project.name}
+                <h3 className="project-name display flex items-center gap-3 text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.04em] text-paper">
+                  <span>{project.name}</span>
+                  {project.github || project.live ? (
+                    <span className="project-arrow inline-flex text-rasp" aria-hidden="true">
+                      <ArrowIcon className="h-[0.5em] w-[0.5em]" />
+                    </span>
+                  ) : null}
                 </h3>
                 <p className="mono text-muted">{project.period}</p>
               </div>
@@ -78,7 +87,7 @@ export function Work() {
         ))}
       </div>
 
-      <div className="flex justify-end border-t border-line pt-8">
+      <div className="flex justify-end border-t border-line pt-[clamp(24px,3vw,40px)]">
         <a
           href={site.github}
           target="_blank"

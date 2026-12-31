@@ -41,12 +41,16 @@ only facts from Shradha's resume; update it there rather than in components.
 
 ```
 src/app/               layout (fonts, metadata, JSON-LD), page, globals.css (tokens and motion), icon.svg
-src/components/        TopBar, SectionRail, Hero, PipelineCanvas, Clock, Marquee, About, WordLight,
-                       WhatIDo, Work, Diagrams, Experience, Skills, Contact, CopyEmail, Footer,
-                       RevealObserver, Section, icons
-src/lib/content.ts     all site content
-src/lib/useActiveSection.ts  shared scroll-position store for the nav and section rail
+src/components/        TopBar, SectionRail, ScrollProgress, Hero, PipelineCanvas, Clock, Marquee, About,
+                       WordLight, WhatIDo, Work, Diagrams, Experience, Skills, Contact, CopyEmail,
+                       Footer, SplitText, CountUp, RevealObserver, Section, icons
+src/lib/               content.ts (all copy), useActiveSection.ts, useInView.ts,
+                       usePrefersReducedMotion.ts
 ```
+
+Shared pieces used across sections: `SplitText` (word/letter split, rises letters on scroll and ripples
+the email link on hover), `CountUp` (About figures), `RevealObserver` (section reveals), `ScrollProgress`
+(top progress bar), `Diagrams` (self-animating SVG project diagrams).
 
 ## Notes
 
