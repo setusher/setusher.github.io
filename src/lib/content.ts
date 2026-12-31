@@ -328,5 +328,6 @@ export const contact = {
 
 export const footer = {
   copyright: "© 2026 Shradha Thakur",
+  builtWith: "Built with Mason",
   backToTop: "Back to top",
 };
