@@ -155,7 +155,6 @@ export const work: {
       ],
       stack: ["Next.js", "TypeScript", "Zod", "IndexedDB"],
       diagram: "spacing",
-      github: "https://github.com/setusher/FeynLearn",
       live: "https://feyn-learn.vercel.app",
     },
     {
@@ -173,7 +172,7 @@ export const work: {
   ],
   moreGithub: "More on GitHub",
   githubLabel: "GitHub",
-  liveLabel: "Live",
+  liveLabel: "Live site",
 };
 
 export type Award = {

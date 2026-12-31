@@ -474,7 +474,7 @@ main[id] {
   transform: scaleX(0);
   transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.project-name > span:first-child {
+.project-label {
   transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .project-arrow {
@@ -588,7 +588,7 @@ main[id] {
   .project-row:hover .project-fill {
     transform: scaleX(1);
   }
-  .project-row:hover .project-name > span:first-child {
+  .project-row:hover .project-label {
     transform: translateX(12px);
   }
   .project-row:hover .project-arrow {
@@ -803,7 +803,7 @@ main[id] {
   .what-block,
   .exp-node,
   .project-fill,
-  .project-name > span:first-child,
+  .project-label,
   .project-arrow,
   .skill-item {
     transition: none;
@@ -818,5 +818,13 @@ main[id] {
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .js .what-dim {
     opacity: 0.45;
+  }
+}
+
+/* Touch screens have no hover, so linked projects always show their arrow. */
+@media (hover: none) {
+  .project-arrow {
+    opacity: 1;
+    transform: none;
   }
 }

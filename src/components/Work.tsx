@@ -25,13 +25,23 @@ export function Work() {
             />
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                <h3 className="project-name display flex items-center gap-3 text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.04em] text-paper">
-                  <span>{project.name}</span>
-                  {project.github || project.live ? (
-                    <span className="project-arrow inline-flex text-rasp" aria-hidden="true">
-                      <ArrowIcon className="h-[0.5em] w-[0.5em]" />
-                    </span>
-                  ) : null}
+                <h3 className="project-name display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.04em] text-paper">
+                  {project.live || project.github ? (
+                    /* The link's ::after covers the whole row, so the row is clickable. */
+                    <a
+                      href={project.live ?? project.github}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="flex items-center gap-3 after:absolute after:inset-0"
+                    >
+                      <span className="project-label">{project.name}</span>
+                      <span className="project-arrow inline-flex text-rasp" aria-hidden="true">
+                        <ArrowIcon className="h-[0.5em] w-[0.5em]" />
+                      </span>
+                    </a>
+                  ) : (
+                    <span className="project-label block">{project.name}</span>
+                  )}
                 </h3>
                 <p className="mono text-muted">{project.period}</p>
               </div>
@@ -57,7 +67,7 @@ export function Work() {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 text-paper underline decoration-line underline-offset-4 transition-colors hover:text-rasp hover:decoration-rasp"
+                    className="relative z-10 inline-flex items-center gap-2 text-paper underline decoration-line underline-offset-4 transition-colors hover:text-rasp hover:decoration-rasp"
                   >
                     <GitHubIcon className="h-4 w-4" />
                     {work.githubLabel}
@@ -68,7 +78,7 @@ export function Work() {
                     href={project.live}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 text-paper underline decoration-line underline-offset-4 transition-colors hover:text-rasp hover:decoration-rasp"
+                    className="relative z-10 inline-flex items-center gap-2 text-paper underline decoration-line underline-offset-4 transition-colors hover:text-rasp hover:decoration-rasp"
                   >
                     {work.liveLabel}
                     <ArrowIcon className="h-3 w-3" />
